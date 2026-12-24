@@ -5,185 +5,210 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Semester Wallpaper</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>
 /* =====================================================================
    YOUR SCHEDULE — edit only this part.
-   Days: Sun Mon Tue Wed Thu (Fri, Sat are off).
-   week: "all" = every week, "A" = odd weeks, "B" = even weeks (for labs).
+   group: leave out for the whole section, or "B1" / "B2" for one sub-section.
    ===================================================================== */
 const CONFIG = {
   name: "Junayed",
-  isSample: true,                 // set to false once the real routine is in
-  semesterStart: "2027-01-02",    // week 1 starts here (used for A/B lab weeks)
-  countdowns: [                   // shown at top right
-    { label: "Classes begin",  date: "2027-01-02" },
-    { label: "Term finals",    date: "2027-05-15" }
+  title: "L3-T2 · CE Section B · Room 202",
+  defaultGroup: "B1",              // click the B1/B2 switch on the wallpaper to change
+  semesterStart: "2027-01-02",     // week 1 starts here
+  classDays: ["Sat","Sun","Mon","Tue","Wed"],
+  countdowns: [
+    { label: "Classes begin", date: "2027-01-02" }
+    // add more like: , { label: "Term finals", date: "2027-05-15" }
   ],
+  backgroundImage: "",             // optional: an image file in the repo, e.g. "bg.jpg"
   courses: {
-    "CE 311": { name: "Structural Analysis & Design II", color: "#7dd3fc" },
-    "CE 341": { name: "Principles of Soil Mechanics",    color: "#a78bfa" },
-    "CE 351": { name: "Transportation Engineering I",    color: "#f472b6" },
-    "CE 331": { name: "Environmental Engineering I",     color: "#34d399" },
-    "CE 361": { name: "Engineering Hydrology",           color: "#fbbf24" },
-    "CE 342": { name: "Geotechnical Engineering Lab",    color: "#a78bfa" },
-    "CE 332": { name: "Environmental Engineering Lab",   color: "#34d399" }
+    "CT":      { name: "Class Test (reserved)", color: "#facc15" },
+    "WRE 311": { name: "", color: "#22d3ee" },
+    "WRE 312": { name: "Sessional", color: "#5eead4" },
+    "CE 316":  { name: "Sessional", color: "#ff8a3d" },
+    "CE 317":  { name: "", color: "#7dd3fc" },
+    "CE 319":  { name: "", color: "#fb923c" },
+    "CE 320":  { name: "Sessional", color: "#f97316" },
+    "CE 333":  { name: "", color: "#38bdf8" },
+    "CE 351":  { name: "", color: "#fbbf24" }
   },
   week: {
+    Sat: [
+      { course: "CT",      start: "08:00", end: "08:50" },
+      { course: "WRE 311", start: "09:00", end: "09:50" },
+      { course: "CE 333",  start: "11:00", end: "11:50", who: "Rowshan Madam" },
+      { course: "CE 333",  start: "12:00", end: "12:50", who: "Mokhles Sir" },
+      { course: "CE 316",  start: "14:00", end: "17:00", who: "Shohel Rana Sir & Rahi Sir", group: "B1" }
+    ],
     Sun: [
-      { course: "CE 311", start: "08:00", end: "08:50", room: "Room 401" },
-      { course: "CE 341", start: "09:00", end: "09:50", room: "Room 402" },
-      { course: "CE 351", start: "11:00", end: "11:50", room: "Room 305" },
-      { course: "CE 342", start: "14:30", end: "17:00", room: "Geotech Lab", week: "A" },
-      { course: "CE 332", start: "14:30", end: "17:00", room: "Env Lab",     week: "B" }
+      { course: "WRE 311", start: "08:00", end: "08:50" },
+      { course: "CE 317",  start: "09:00", end: "09:50", who: "Faisal Sir" },
+      { course: "CE 319",  start: "10:00", end: "10:50", who: "Amanat Sir" },
+      { course: "WRE 312", start: "14:00", end: "17:00", who: "B1 / B2" }
     ],
     Mon: [
-      { course: "CE 331", start: "08:00", end: "08:50", room: "Room 401" },
-      { course: "CE 361", start: "10:00", end: "10:50", room: "Room 402" },
-      { course: "CE 311", start: "12:00", end: "12:50", room: "Room 401" }
+      { course: "CE 351",  start: "08:00", end: "08:50", who: "Amin Al Noor Sir" },
+      { course: "WRE 311", start: "09:00", end: "09:50" },
+      { course: "CE 317",  start: "10:00", end: "10:50", who: "Faisal Sir" },
+      { course: "CE 316",  start: "11:00", end: "12:50", who: "Faisal Sir & Nishatee Madam", group: "B2" }
     ],
     Tue: [
-      { course: "CE 341", start: "08:00", end: "08:50", room: "Room 402" },
-      { course: "CE 351", start: "09:00", end: "09:50", room: "Room 305" },
-      { course: "CE 331", start: "10:00", end: "10:50", room: "Room 401" }
+      { course: "CE 319",  start: "08:00", end: "08:50", who: "Amanat Sir" },
+      { course: "WRE 311", start: "10:00", end: "10:50" },
+      { course: "CE 333",  start: "11:00", end: "11:50", who: "Jalil Sir" },
+      { course: "CE 351",  start: "12:00", end: "12:50", who: "Hadiuzzaman Sir" },
+      { course: "CE 320",  start: "14:00", end: "17:00", who: "Sumaiya Madam & Rakibul Sir", group: "B2" }
     ],
     Wed: [
-      { course: "CE 361", start: "09:00", end: "09:50", room: "Room 402" },
-      { course: "CE 311", start: "10:00", end: "10:50", room: "Room 401" },
-      { course: "CE 332", start: "14:30", end: "17:00", room: "Env Lab",     week: "A" },
-      { course: "CE 342", start: "14:30", end: "17:00", room: "Geotech Lab", week: "B" }
-    ],
-    Thu: [
-      { course: "CE 351", start: "08:00", end: "08:50", room: "Room 305" },
-      { course: "CE 341", start: "11:00", end: "11:50", room: "Room 402" },
-      { course: "CE 361", start: "12:00", end: "12:50", room: "Room 402" }
+      { course: "CE 319",  start: "09:00", end: "09:50", who: "Amanat Sir" },
+      { course: "CE 333",  start: "10:00", end: "10:50", who: "Snigdha Madam" },
+      { course: "CE 317",  start: "11:00", end: "11:50", who: "Faisal Sir" },
+      { course: "CE 351",  start: "12:00", end: "12:50", who: "Annesha Madam" },
+      { course: "CE 320",  start: "14:00", end: "17:00", who: "Rakibul Sir & Rabeya Madam", group: "B1" }
     ]
   },
-  // Check GitHub for an updated version this often (minutes)
-  refreshMinutes: 20
+  refreshMinutes: 20               // re-check GitHub for changes this often
 };
 </script>
 <style>
   :root{
-    --bg:#07080d; --ink:#eef1ff; --mute:#8b90a8; --dim:#4b4f66;
-    --glass:rgba(255,255,255,.045); --line:rgba(255,255,255,.09);
-    --accent:#7dd3fc;
+    --bg:#030b12; --ink:#e9f7ff; --mute:#7fa3b5; --dim:#3a5566;
+    --glass:rgba(10,40,58,.38); --line:rgba(94,234,212,.14);
+    --cyan:#22d3ee; --fire:#ff8a3d; --ember:#ffb347;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
     font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-  #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden}
+  #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;
+    background:radial-gradient(ellipse 60% 75% at 58% -10%,#0f4c63 0%,#072433 38%,transparent 70%),
+               radial-gradient(ellipse 50% 40% at 50% 110%,#3a1a08 0%,transparent 70%),var(--bg)}
+  #bgimg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.45;display:none}
+  #bgimg.on{display:block}
+  #bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,11,18,.2),rgba(3,11,18,.75) 70%)}
 
-  /* background */
-  .aurora{position:absolute;inset:-20%;filter:blur(90px);opacity:.55;pointer-events:none}
-  .aurora i{position:absolute;border-radius:50%;animation:drift 38s ease-in-out infinite alternate}
-  .aurora i:nth-child(1){width:900px;height:700px;left:55%;top:-5%;background:#1e3a8a}
-  .aurora i:nth-child(2){width:700px;height:600px;left:75%;top:45%;background:#5b21b6;animation-duration:46s}
-  .aurora i:nth-child(3){width:600px;height:500px;left:30%;top:70%;background:#0e7490;animation-duration:52s}
-  @keyframes drift{to{transform:translate(-120px,80px) scale(1.15)}}
-  .grain{position:absolute;inset:0;pointer-events:none;opacity:.06;
-    background-image:radial-gradient(rgba(255,255,255,.9) 1px,transparent 1px);background-size:3px 3px}
-  .gridlines{position:absolute;inset:0;pointer-events:none;opacity:.35;
-    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-    background-size:96px 96px;mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 70%)}
+  .shaft{position:absolute;top:-10%;width:260px;height:130%;pointer-events:none;
+    background:linear-gradient(180deg,rgba(103,232,249,.22),rgba(103,232,249,0) 75%);filter:blur(30px);transform:skewX(-8deg)}
+  .shaft.s1{left:48%;animation:flick 7s ease-in-out infinite}
+  .shaft.s2{left:60%;width:120px;opacity:.6;animation:flick 9s ease-in-out infinite reverse}
+  @keyframes flick{50%{opacity:.45}}
+  .ruins{position:absolute;inset:0;pointer-events:none;opacity:.55}
+  .ruins i{position:absolute;bottom:0;background:linear-gradient(180deg,#0a2433,#02080d);border-top:1px solid rgba(34,211,238,.12)}
+  .chain{position:absolute;inset:0;pointer-events:none}
+  #embers{position:absolute;inset:0;pointer-events:none}
+  .vign{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 60% 45%,transparent 45%,rgba(0,0,0,.6))}
 
-  /* layout: left 180px kept free for desktop icons */
   .wrap{position:absolute;left:200px;right:64px;top:56px;bottom:84px;display:grid;
-    grid-template-columns:1fr 460px;grid-template-rows:auto 1fr;gap:28px}
+    grid-template-columns:minmax(0,1fr) 470px;grid-template-rows:auto 1fr;gap:28px}
 
-  .card{background:var(--glass);border:1px solid var(--line);border-radius:22px;
-    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-  .label{font:600 12px/1 "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+  .card{background:var(--glass);border:1px solid var(--line);border-radius:18px;
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);position:relative}
+  .card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;padding:1px;
+    background:linear-gradient(135deg,rgba(34,211,238,.35),transparent 30%,transparent 70%,rgba(255,138,61,.25));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+  .label{font:600 12px/1 "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 
-  /* hero */
   .hero{grid-column:1/2;display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
-  .greet{font-size:22px;color:var(--mute);font-weight:400;margin-bottom:6px}
-  .greet b{color:var(--ink);font-weight:500}
-  .clock{font-size:168px;font-weight:300;line-height:.88;letter-spacing:-.04em}
-  .clock .sec{font-size:44px;color:var(--dim);letter-spacing:0;margin-left:10px;font-weight:400}
-  .clock .ampm{font-size:40px;color:var(--mute);margin-left:6px;font-weight:400;letter-spacing:0}
-  .date{font-size:24px;margin-top:14px;color:var(--ink);font-weight:400}
+  .greet{font:400 22px "Chakra Petch",sans-serif;color:var(--mute);margin-bottom:4px;letter-spacing:.02em}
+  .greet b{color:var(--ink);font-weight:600}
+  .clock{font:300 176px/.86 "Chakra Petch",sans-serif;letter-spacing:-.03em;
+    background:linear-gradient(180deg,#ffffff 30%,#9ee9f7);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 28px rgba(34,211,238,.35))}
+  .clock .ampm{font-size:40px;letter-spacing:.05em;margin-left:10px;-webkit-text-fill-color:var(--fire);font-weight:500}
+  .date{font:400 24px "Chakra Petch",sans-serif;margin-top:16px}
   .date span{color:var(--mute)}
-  .pills{display:flex;gap:10px;margin-top:16px}
-  .pill{font:500 13px/1 "JetBrains Mono",monospace;padding:8px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
-  .pill.hot{color:#07080d;background:var(--accent);border-color:transparent}
-  .sample{color:#fbbf24;border-color:rgba(251,191,36,.4)}
+  .sub{font:500 13px "JetBrains Mono",monospace;color:var(--cyan);letter-spacing:.12em;margin-top:8px;text-transform:uppercase;opacity:.85}
+  .pills{display:flex;gap:10px;margin-top:16px;align-items:center}
+  .pill{font:500 13px/1 "JetBrains Mono",monospace;padding:8px 12px;border-radius:6px;border:1px solid var(--line);color:var(--mute);background:rgba(3,11,18,.4)}
+  .pill.hot{color:#1a0a02;background:linear-gradient(90deg,var(--fire),var(--ember));border-color:transparent;font-weight:600}
+  .seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:rgba(3,11,18,.4)}
+  .seg button{font:600 13px/1 "JetBrains Mono",monospace;padding:8px 12px;background:none;border:0;color:var(--mute);cursor:pointer}
+  .seg button.on{background:var(--cyan);color:#02141c}
 
   .countdowns{display:flex;flex-direction:column;gap:12px;min-width:300px}
   .cd{padding:16px 20px;display:flex;align-items:baseline;justify-content:space-between;gap:20px}
-  .cd .n{font-size:40px;font-weight:500;letter-spacing:-.02em}
-  .cd .n small{font-size:15px;color:var(--mute);margin-left:4px;font-weight:400}
+  .cd .n{font:500 44px "Chakra Petch",sans-serif;color:var(--ember);text-shadow:0 0 18px rgba(255,138,61,.5)}
+  .cd .n small{font-size:15px;color:var(--mute);margin-left:5px;text-shadow:none}
 
-  /* now card */
   .side{grid-column:2/3;grid-row:1/3;display:flex;flex-direction:column;gap:22px;min-height:0}
-  .now{padding:26px 28px;position:relative;overflow:hidden}
-  .now::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--accent))}
+  .now{padding:26px 28px;overflow:hidden}
+  .now::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--c,var(--cyan));box-shadow:0 0 16px var(--c,var(--cyan))}
   .now .state{display:flex;align-items:center;gap:10px}
-  .dot{width:9px;height:9px;border-radius:50%;background:var(--c,var(--accent));box-shadow:0 0 14px var(--c,var(--accent));animation:pulse 2s infinite}
-  @keyframes pulse{50%{opacity:.35}}
-  .now h2{font-size:44px;font-weight:600;letter-spacing:-.02em;margin-top:14px}
-  .now .cname{font-size:18px;color:var(--mute);margin-top:4px}
-  .now .meta{display:flex;justify-content:space-between;margin-top:22px;font-size:16px;color:var(--mute)}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--fire);box-shadow:0 0 14px var(--fire);animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{opacity:.3}}
+  .now h2{font:600 50px "Chakra Petch",sans-serif;letter-spacing:.01em;margin-top:12px;color:var(--c,var(--ink));text-shadow:0 0 24px color-mix(in srgb,var(--c) 45%,transparent)}
+  .now .cname{font-size:18px;color:var(--ink);margin-top:2px;opacity:.85}
+  .now .meta{display:flex;justify-content:space-between;margin-top:20px;font-size:16px;color:var(--mute)}
   .now .meta b{color:var(--ink);font-weight:500}
-  .bar{height:6px;border-radius:9px;background:rgba(255,255,255,.08);margin-top:14px;overflow:hidden}
-  .bar i{display:block;height:100%;background:var(--c,var(--accent));border-radius:9px;transition:width 1s}
-  .big{font:600 30px/1 "JetBrains Mono",monospace;color:var(--c,var(--accent))}
+  .bar{height:6px;border-radius:9px;background:rgba(255,255,255,.07);margin-top:14px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--fire),var(--ember));box-shadow:0 0 12px var(--fire);border-radius:9px}
+  .big{font:600 34px/1 "Chakra Petch",sans-serif;color:var(--ember);text-shadow:0 0 18px rgba(255,138,61,.55)}
 
-  /* today list */
   .today{padding:22px 24px;flex:1;min-height:0;display:flex;flex-direction:column}
   .today ul{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
-  .today li{display:grid;grid-template-columns:96px 1fr auto;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;font-size:16px}
+  .today li{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;font-size:16px}
   .today li .t{font:400 14px "JetBrains Mono",monospace;color:var(--mute)}
-  .today li .r{font-size:13px;color:var(--mute)}
-  .today li.done{opacity:.35}
-  .today li.live{background:rgba(255,255,255,.07)}
-  .today li .code{display:flex;align-items:center;gap:10px;font-weight:500}
-  .today li .code i{width:8px;height:8px;border-radius:2px;background:var(--c)}
+  .today li .code{display:flex;align-items:center;gap:10px;font-weight:600;font-family:"Chakra Petch",sans-serif}
+  .today li .code i{width:8px;height:8px;transform:rotate(45deg);background:var(--c);box-shadow:0 0 8px var(--c)}
+  .today li .w{grid-column:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:var(--mute);margin-top:-6px;padding-left:18px}
+  .today li.done{opacity:.32}
+  .today li.live{background:linear-gradient(90deg,rgba(255,138,61,.18),rgba(255,138,61,.02));box-shadow:inset 2px 0 0 var(--fire)}
   .empty{color:var(--mute);font-size:16px;margin-top:18px;line-height:1.5}
 
-  /* ask claude */
   .ask{padding:18px 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
   .ask .label{width:100%;margin-bottom:4px}
-  .btn{font:500 14px "Space Grotesk",sans-serif;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);
-    padding:9px 14px;border-radius:10px;cursor:pointer;transition:.2s}
-  .btn:hover{background:rgba(217,119,87,.22);border-color:rgba(217,119,87,.6)}
-  .btn.main{background:#d97757;border-color:#d97757;color:#fff}
-  .btn.main:hover{background:#e08a6c}
+  .btn{font:500 14px "Space Grotesk",sans-serif;color:var(--ink);background:rgba(34,211,238,.07);border:1px solid var(--line);
+    padding:9px 14px;border-radius:8px;cursor:pointer;transition:.2s}
+  .btn:hover{background:rgba(255,138,61,.18);border-color:rgba(255,138,61,.6)}
+  .btn.main{background:linear-gradient(90deg,#d97757,#ff8a3d);border-color:transparent;color:#fff;font-weight:600}
 
-  /* bottom: week + todo */
-  .bottom{grid-column:1/2;display:grid;grid-template-columns:1fr 340px;gap:22px;min-height:0;align-self:end}
-  .weekcard{padding:22px 24px 18px}
-  .week{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
-  .day{border-radius:14px;padding:12px;min-height:250px;border:1px solid transparent;display:flex;flex-direction:column;gap:6px}
-  .day.is-today{background:rgba(255,255,255,.05);border-color:var(--line)}
-  .day h4{font:600 13px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--mute);margin-bottom:6px;display:flex;justify-content:space-between}
-  .day.is-today h4{color:var(--accent)}
-  .slot{border-radius:9px;padding:8px 10px;background:color-mix(in srgb,var(--c) 13%,transparent);border-left:3px solid var(--c)}
-  .slot .c{font-weight:600;font-size:15px}
-  .slot .tt{font:400 12px "JetBrains Mono",monospace;color:var(--mute);margin-top:2px}
-  .slot.off{opacity:.28}
-  .slot.live{box-shadow:0 0 0 1px var(--c),0 0 22px color-mix(in srgb,var(--c) 45%,transparent)}
-  .wk{font:500 11px "JetBrains Mono",monospace;color:var(--c);margin-left:6px}
+  .bottom{grid-column:1/2;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;min-height:0;align-self:end}
+  .weekcard{padding:22px 22px 18px}
+  .week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:16px}
+  .day{border-radius:12px;padding:10px;min-height:260px;border:1px solid transparent;display:flex;flex-direction:column;gap:6px}
+  .day.is-today{background:rgba(34,211,238,.06);border-color:rgba(34,211,238,.3);box-shadow:0 0 30px rgba(34,211,238,.08) inset}
+  .day h4{font:600 13px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--mute);margin-bottom:4px;display:flex;justify-content:space-between}
+  .day.is-today h4{color:var(--cyan)}
+  .slot{border-radius:7px;padding:7px 9px;background:color-mix(in srgb,var(--c) 11%,rgba(3,11,18,.5));border-left:3px solid var(--c)}
+  .slot .c{font:600 15px "Chakra Petch",sans-serif}
+  .slot .tt{font:400 11.5px "JetBrains Mono",monospace;color:var(--mute);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .slot.live{box-shadow:0 0 0 1px var(--fire),0 0 20px rgba(255,138,61,.45)}
+  .slot.done{opacity:.45}
+  .gtag{font:500 10.5px "JetBrains Mono",monospace;color:var(--c);margin-left:5px}
 
   .todo{padding:22px 22px 16px;display:flex;flex-direction:column;min-height:0}
   .todo ul{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:4px;overflow:auto;flex:1}
   .todo li{display:flex;align-items:center;gap:10px;font-size:15px;padding:7px 4px;border-radius:8px;cursor:pointer}
-  .todo li:hover{background:rgba(255,255,255,.04)}
-  .todo li .box{width:17px;height:17px;border-radius:5px;border:1.5px solid var(--dim);flex:none;display:grid;place-items:center;font-size:11px}
+  .todo li:hover{background:rgba(34,211,238,.05)}
+  .todo li .box{width:17px;height:17px;border-radius:4px;border:1.5px solid var(--dim);flex:none;display:grid;place-items:center;font-size:11px}
   .todo li.ok{color:var(--dim);text-decoration:line-through}
-  .todo li.ok .box{background:var(--accent);border-color:var(--accent);color:#07080d}
+  .todo li.ok .box{background:var(--fire);border-color:var(--fire);color:#1a0a02}
   .todo li .x{margin-left:auto;color:var(--dim);opacity:0;font-size:14px}
   .todo li:hover .x{opacity:1}
-  .todo input{margin-top:10px;width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;
+  .todo input{margin-top:10px;width:100%;background:rgba(3,11,18,.5);border:1px solid var(--line);border-radius:8px;
     padding:10px 12px;color:var(--ink);font:400 14px "Space Grotesk",sans-serif;outline:none}
-  .todo input:focus{border-color:var(--accent)}
+  .todo input:focus{border-color:var(--fire)}
 </style>
 </head>
 <body>
 <div id="stage">
-  <div class="aurora"><i></i><i></i><i></i></div>
-  <div class="gridlines"></div>
-  <div class="grain"></div>
+  <div id="bgimg"></div>
+  <div class="ruins" id="ruins"></div>
+  <div class="shaft s1"></div><div class="shaft s2"></div>
+  <svg class="chain" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+    <defs>
+      <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <linearGradient id="molten" x1="0" x2="1"><stop offset="0" stop-color="#ff6a1a" stop-opacity="0"/><stop offset=".3" stop-color="#ff8a3d"/><stop offset=".7" stop-color="#ffc061"/><stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/></linearGradient>
+    </defs>
+    <path d="M -40 1010 C 380 900, 700 1080, 1100 960 S 1700 860, 1980 940" fill="none" stroke="url(#molten)" stroke-width="3" stroke-dasharray="18 10" filter="url(#glow)" opacity=".75">
+      <animate attributeName="stroke-dashoffset" from="0" to="-280" dur="9s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 1300 -30 C 1250 200, 1420 300, 1360 520" fill="none" stroke="url(#molten)" stroke-width="2" stroke-dasharray="14 9" filter="url(#glow)" opacity=".45">
+      <animate attributeName="stroke-dashoffset" from="0" to="230" dur="11s" repeatCount="indefinite"/>
+    </path>
+  </svg>
+  <canvas id="embers" width="1920" height="1080"></canvas>
+  <div class="vign"></div>
 
   <div class="wrap">
     <section class="hero">
@@ -191,6 +216,7 @@ const CONFIG = {
         <div class="greet" id="greet"></div>
         <div class="clock" id="clock"></div>
         <div class="date" id="date"></div>
+        <div class="sub" id="sub"></div>
         <div class="pills" id="pills"></div>
       </div>
       <div class="countdowns" id="countdowns"></div>
@@ -227,11 +253,15 @@ const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2,"0");
 const mins = s => { const [h,m] = s.split(":").map(Number); return h*60+m; };
 const fmt12 = s => { let [h,m] = s.split(":").map(Number); const ap = h>=12?"PM":"AM"; h = h%12||12; return `${h}:${pad(m)} ${ap}`; };
-const color = c => (CONFIG.courses[c]||{}).color || "#7dd3fc";
+const color = c => (CONFIG.courses[c]||{}).color || "#22d3ee";
 const cname = c => (CONFIG.courses[c]||{}).name || "";
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return (window._m||{})[k] ?? d; } },
+  set(k, v){ (window._m = window._m || {})[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+let GROUP = store.get("semwall.group", CONFIG.defaultGroup);
 
-/* fit 1920x1080 stage to any screen */
 function fit(){
   const s = Math.min(innerWidth/1920, innerHeight/1080);
   const st = $("stage");
@@ -240,33 +270,55 @@ function fit(){
   st.style.top  = (innerHeight - 1080*s)/2 + "px";
 }
 addEventListener("resize", fit); fit();
+if (CONFIG.backgroundImage){ const b = $("bgimg"); b.style.backgroundImage = `url("${CONFIG.backgroundImage}")`; b.classList.add("on"); }
+
+(function(){
+  const r = $("ruins"); let h = "";
+  [[880,40,560],[960,70,420],[1060,30,640],[1150,90,360],[1290,50,700],[1400,110,300],[1560,60,520],[1700,40,760],[1800,120,380]]
+    .forEach(([x,w,ht]) => h += `<i style="left:${x}px;width:${w}px;height:${ht}px"></i>`);
+  r.innerHTML = h;
+})();
+
+/* rising embers */
+(function(){
+  const cv = $("embers"), ctx = cv.getContext("2d");
+  const spawn = any => ({ x: Math.random()*1920, y: any ? Math.random()*1080 : 1090,
+    r: Math.random()*2.2 + .6, vy: Math.random()*.6 + .25, vx: (Math.random()-.5)*.3,
+    a: Math.random()*.7 + .3, ph: Math.random()*6.28 });
+  const P = Array.from({length: 70}, () => spawn(true));
+  let last = 0;
+  function frame(ts){
+    if (ts - last > 33){
+      last = ts;
+      ctx.clearRect(0,0,1920,1080);
+      ctx.shadowColor = "#ff7a2a"; ctx.shadowBlur = 8;
+      for (const p of P){
+        p.y -= p.vy; p.ph += .03; p.x += p.vx + Math.sin(p.ph)*.25;
+        if (p.y < -10) Object.assign(p, spawn(false));
+        const fade = Math.min(1, p.y/700);
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.28);
+        ctx.fillStyle = `rgba(255,${140 + (p.r*20|0)},60,${p.a*fade})`;
+        ctx.fill();
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
 
 function dayStart(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
 function parseDate(s){ const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); }
-
-/* Sunday of week 1: the start date's week, or the next Sunday if it starts on Fri/Sat */
-function weekOneSunday(){
-  const s = parseDate(CONFIG.semesterStart);
-  if (s.getDay() >= 5) s.setDate(s.getDate() + (7 - s.getDay()));
-  else s.setDate(s.getDate() - s.getDay());
-  return s;
+/* the BUET week begins on Saturday */
+function weekSat(d){ const s = dayStart(d); s.setDate(s.getDate() - ((s.getDay() + 1) % 7)); return s; }
+function weekNo(d){
+  const diff = Math.round((weekSat(d) - weekSat(parseDate(CONFIG.semesterStart))) / 864e5);
+  return dayStart(d) < parseDate(CONFIG.semesterStart) ? 0 : Math.floor(diff/7) + 1;
 }
-/* week number since semester start; A = odd, B = even */
-function weekInfo(d){
-  const s0 = weekOneSunday();
-  const diff = Math.floor((dayStart(d) - s0) / 864e5);
-  if (diff < 0) return { n: 0, ab: "A", before: true };
-  const n = Math.floor(diff/7) + 1;
-  return { n, ab: n % 2 ? "A" : "B", before: false };
-}
+const forMe = c => !c.group || c.group === "all" || c.group === GROUP;
 function classesOn(d){
   if (dayStart(d) < parseDate(CONFIG.semesterStart)) return [];
-  const list = CONFIG.week[DAYS[d.getDay()]] || [];
-  const w = weekInfo(d);
-  return list.filter(c => !c.week || c.week === "all" || c.week === w.ab)
-             .sort((a,b) => mins(a.start) - mins(b.start));
+  return (CONFIG.week[DAYS[d.getDay()]] || []).filter(forMe).sort((a,b) => mins(a.start) - mins(b.start));
 }
-/* find the next class after time t (searching up to 2 weeks ahead) */
 function nextClass(t){
   for (let i = 0; i < 60; i++){
     const d = new Date(dayStart(t)); d.setDate(d.getDate() + i);
@@ -284,6 +336,7 @@ function human(ms){
   const d = Math.floor(h/24), rh = h%24;
   return rh ? `${d}d ${rh}h` : `${d}d`;
 }
+const subline = c => [cname(c.course), c.who].filter(Boolean).join(" · ");
 
 function renderClock(t){
   let h = t.getHours(); const ap = h>=12 ? "PM":"AM"; h = h%12||12;
@@ -295,25 +348,26 @@ function renderClock(t){
 }
 
 function renderPills(t){
-  const w = weekInfo(t);
-  let html = w.before ? `<span class="pill">Before semester</span>`
-                      : `<span class="pill hot">Week ${w.n}</span><span class="pill">Lab week ${w.ab}</span>`;
-  if (CONFIG.isSample) html += `<span class="pill sample">Sample routine</span>`;
-  $("pills").innerHTML = html;
-
+  $("sub").textContent = CONFIG.title;
+  const n = weekNo(t);
+  $("pills").innerHTML = (n ? `<span class="pill hot">Week ${n}</span>` : `<span class="pill">Before semester</span>`) +
+    `<div class="seg">${["B1","B2"].map(g => `<button data-g="${g}" class="${g===GROUP?"on":""}">${g}</button>`).join("")}</div>`;
   $("countdowns").innerHTML = CONFIG.countdowns.map(c => {
     const days = Math.ceil((parseDate(c.date) - dayStart(t)) / 864e5);
     if (days < 0) return "";
     return `<div class="card cd"><span class="label">${esc(c.label)}</span>
-            <span class="n">${days === 0 ? "Today" : days}<small>${days === 0 ? "" : days === 1 ? "day" : "days"}</small></span></div>`;
+      <span class="n">${days === 0 ? "Today" : days}<small>${days === 0 ? "" : days === 1 ? "day" : "days"}</small></span></div>`;
   }).join("");
 }
+$("pills").addEventListener("click", e => {
+  const b = e.target.closest("[data-g]"); if (!b) return;
+  GROUP = b.dataset.g; store.set("semwall.group", GROUP); renderAll(new Date());
+});
 
 let currentCourse = null;
 function renderNow(t){
   const nowM = t.getHours()*60 + t.getMinutes() + t.getSeconds()/60;
-  const today = classesOn(t);
-  const live = today.find(c => nowM >= mins(c.start) && nowM < mins(c.end));
+  const live = classesOn(t).find(c => nowM >= mins(c.start) && nowM < mins(c.end));
   const el = $("now");
   if (live){
     currentCourse = live.course;
@@ -321,8 +375,8 @@ function renderNow(t){
     const endAt = new Date(dayStart(t).getTime() + mins(live.end)*60000);
     el.style.setProperty("--c", color(live.course));
     el.innerHTML = `<div class="state"><span class="dot"></span><span class="label">In class now</span></div>
-      <h2>${esc(live.course)}</h2><div class="cname">${esc(cname(live.course))}</div>
-      <div class="meta"><span>${esc(live.room||"")}</span><span>ends in <b>${human(endAt - t)}</b></span></div>
+      <h2>${esc(live.course)}</h2><div class="cname">${esc(subline(live))}</div>
+      <div class="meta"><span>${fmt12(live.start)} – ${fmt12(live.end)}</span><span>ends in <b>${human(endAt - t)}</b></span></div>
       <div class="bar"><i style="width:${(gone/total*100).toFixed(1)}%"></i></div>`;
     return;
   }
@@ -330,121 +384,106 @@ function renderNow(t){
   if (!nx){ currentCourse = null; el.innerHTML = `<span class="label">No classes found</span>`; return; }
   currentCourse = nx.cls.course;
   const at = new Date(nx.day.getTime() + mins(nx.cls.start)*60000);
-  const when = nx.offset === 0 ? "Today" : nx.offset === 1 ? "Tomorrow" : DAY_FULL[nx.day.getDay()];
+  const when = nx.offset === 0 ? "Today" : nx.offset === 1 ? "Tomorrow" :
+    nx.offset < 7 ? DAY_FULL[nx.day.getDay()] : `${DAYS[nx.day.getDay()]}, ${nx.day.getDate()} ${MONTHS[nx.day.getMonth()].slice(0,3)}`;
   el.style.setProperty("--c", color(nx.cls.course));
   el.innerHTML = `<div class="state"><span class="label">Next class</span></div>
-    <h2>${esc(nx.cls.course)}</h2><div class="cname">${esc(cname(nx.cls.course))}</div>
-    <div class="meta"><span>${when} · <b>${fmt12(nx.cls.start)}</b> · ${esc(nx.cls.room||"")}</span></div>
+    <h2>${esc(nx.cls.course)}</h2><div class="cname">${esc(subline(nx.cls))}</div>
+    <div class="meta"><span>${when} · <b>${fmt12(nx.cls.start)}</b></span></div>
     <div style="margin-top:18px" class="big">in ${human(at - t)}</div>`;
 }
 
 function renderToday(t){
   const nowM = t.getHours()*60 + t.getMinutes();
   let d = t, list = classesOn(t), label = "Today";
-  const isOff = list.length === 0 || nowM >= mins(list[list.length-1].end);
-  if (isOff){
+  if (!list.length || nowM >= mins(list[list.length-1].end)){
     const nx = nextClass(t);
     if (nx){ d = nx.day; list = classesOn(d); label = nx.offset === 1 ? "Tomorrow" : `Next class day · ${DAY_FULL[d.getDay()]}`; }
   }
   $("todayLabel").textContent = label;
   if (!list.length){ $("todayList").innerHTML = `<div class="empty">Nothing scheduled.</div>`; return; }
-  const sameDay = dayStart(d).getTime() === dayStart(t).getTime();
+  const same = dayStart(d).getTime() === dayStart(t).getTime();
   $("todayList").innerHTML = list.map(c => {
     const s = mins(c.start), e = mins(c.end);
-    const cls = sameDay ? (nowM >= e ? "done" : nowM >= s ? "live" : "") : "";
+    const cls = same ? (nowM >= e ? "done" : nowM >= s ? "live" : "") : "";
+    const sl = subline(c);
     return `<li class="${cls}" style="--c:${color(c.course)}">
-      <span class="t">${fmt12(c.start)}</span>
-      <span class="code"><i></i>${esc(c.course)}</span>
-      <span class="r">${esc(c.room||"")}</span></li>`;
+      <span class="t">${fmt12(c.start)}</span><span class="code"><i></i>${esc(c.course)}</span>
+      ${sl ? `<span class="w">${esc(sl)}</span>` : ""}</li>`;
   }).join("");
 }
 
 function renderWeek(t){
-  const w = weekInfo(t);
-  // show the week that has the next class (so on Fri/Sat you see the coming week)
-  const nx = nextClass(t);
-  const ref = ((t.getDay() >= 5 || classesOn(t).length === 0) && nx) ? nx.day : t;
-  const sunday = new Date(dayStart(ref)); sunday.setDate(sunday.getDate() - sunday.getDay());
-  const refW = weekInfo(sunday);
-  $("weekLabel").textContent = refW.before ? "Weekly routine" : `Week ${refW.n} · Lab week ${refW.ab}`;
   const nowM = t.getHours()*60 + t.getMinutes();
+  const today = classesOn(t);
+  const over = !today.length || nowM >= mins(today[today.length-1].end);
+  const nx = nextClass(t);
+  // on off-days, or after the last class of the week, show the coming week
+  const ref = (over && nx && weekSat(nx.day).getTime() !== weekSat(t).getTime()) || (!today.length && nx) ? nx.day : t;
+  const sat = weekSat(ref);
+  const n = weekNo(ref);
+  $("weekLabel").textContent = (n ? `Week ${n}` : "Weekly routine") + ` · Section ${GROUP}`;
   let html = "";
-  for (let i = 0; i < 5; i++){
-    const d = new Date(sunday); d.setDate(d.getDate() + i);
+  CONFIG.classDays.forEach(dn => {
+    const d = new Date(sat); d.setDate(d.getDate() + ((DAYS.indexOf(dn) + 1) % 7));
     const isToday = dayStart(d).getTime() === dayStart(t).getTime();
-    const all = (CONFIG.week[DAYS[i]] || []).slice().sort((a,b) => mins(a.start)-mins(b.start));
-    const ab = weekInfo(d).ab;
-    html += `<div class="day ${isToday ? "is-today" : ""}"><h4><span>${DAYS[i].toUpperCase()}</span><span>${d.getDate()}</span></h4>`;
-    html += all.map(c => {
-      const off = c.week && c.week !== "all" && c.week !== ab;
-      const live = isToday && !off && nowM >= mins(c.start) && nowM < mins(c.end);
-      const tag = c.week && c.week !== "all" ? `<span class="wk">wk ${c.week}</span>` : "";
-      return `<div class="slot ${off ? "off" : ""} ${live ? "live" : ""}" style="--c:${color(c.course)}">
-        <div class="c">${esc(c.course)}${tag}</div><div class="tt">${fmt12(c.start)}</div><div class="tt">${esc(c.room||"")}</div></div>`;
+    const list = (CONFIG.week[dn] || []).filter(forMe).sort((a,b) => mins(a.start)-mins(b.start));
+    html += `<div class="day ${isToday ? "is-today" : ""}"><h4><span>${dn.toUpperCase()}</span><span>${d.getDate()}</span></h4>`;
+    html += list.map(c => {
+      const live = isToday && nowM >= mins(c.start) && nowM < mins(c.end);
+      const done = isToday && nowM >= mins(c.end);
+      const tag = c.group && c.group !== "all" ? `<span class="gtag">${c.group}</span>` : "";
+      return `<div class="slot ${live ? "live" : ""} ${done ? "done" : ""}" style="--c:${color(c.course)}">
+        <div class="c">${esc(c.course)}${tag}</div><div class="tt">${fmt12(c.start)}</div>
+        ${c.who ? `<div class="tt" style="white-space:normal">${esc(c.who)}</div>` : ""}</div>`;
     }).join("");
     html += `</div>`;
-  }
+  });
   $("week").innerHTML = html;
 }
 
-/* Ask Claude buttons — open Claude in your browser */
-function openClaude(q){
-  const url = "https://claude.ai/new" + (q ? "?q=" + encodeURIComponent(q) : "");
-  window.open(url, "_blank");
-}
+function openClaude(q){ window.open("https://claude.ai/new" + (q ? "?q=" + encodeURIComponent(q) : ""), "_blank"); }
 function renderAsk(){
-  const c = currentCourse;
-  const n = c ? `${c} (${cname(c)})` : "my next class";
+  const c = currentCourse && currentCourse !== "CT" ? currentCourse : null;
+  const n = c ? `BUET ${c}` : "my next class";
   $("ask").innerHTML = `<span class="label">Ask Claude</span>
     <button class="btn main" data-q="">Open Claude</button>
-    <button class="btn" data-q="I'm a BUET civil engineering student. Give me a quick 10-minute revision of the key ideas for ${esc(n)}.">Revise ${esc(c||"next class")}</button>
+    <button class="btn" data-q="I'm a BUET civil engineering student (L3-T2). Give me a quick 10-minute revision of the key ideas for ${esc(n)}.">Revise ${esc(c || "next class")}</button>
     <button class="btn" data-q="Quiz me with 5 MCQs on ${esc(n)}, one at a time.">Quiz me</button>
     <button class="btn" data-q="Help me plan my study time for today around my classes.">Plan my day</button>`;
 }
-$("ask").addEventListener("click", e => {
-  const b = e.target.closest(".btn"); if (b) openClaude(b.dataset.q);
-});
+$("ask").addEventListener("click", e => { const b = e.target.closest(".btn"); if (b) openClaude(b.dataset.q); });
 
-/* to-do list, saved in this browser */
-const KEY = "semwall.todos";
-function loadTodos(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch(e){ return window._todos || []; } }
-function saveTodos(a){ window._todos = a; try { localStorage.setItem(KEY, JSON.stringify(a)); } catch(e){} }
 function renderTodos(){
-  const a = loadTodos();
+  const a = store.get("semwall.todos", []);
   $("todoList").innerHTML = a.length ? a.map((x,i) =>
     `<li class="${x.ok ? "ok" : ""}" data-i="${i}"><span class="box">${x.ok ? "✓" : ""}</span>${esc(x.t)}<span class="x" data-del="${i}">✕</span></li>`
   ).join("") : `<div class="empty" style="margin-top:4px;font-size:14px">No tasks. Add one below.</div>`;
 }
 $("todoList").addEventListener("click", e => {
-  const a = loadTodos();
+  const a = store.get("semwall.todos", []);
   const del = e.target.closest("[data-del]");
-  if (del){ a.splice(+del.dataset.del, 1); saveTodos(a); renderTodos(); return; }
+  if (del){ a.splice(+del.dataset.del, 1); store.set("semwall.todos", a); renderTodos(); return; }
   const li = e.target.closest("li"); if (!li) return;
-  a[+li.dataset.i].ok = !a[+li.dataset.i].ok; saveTodos(a); renderTodos();
+  a[+li.dataset.i].ok = !a[+li.dataset.i].ok; store.set("semwall.todos", a); renderTodos();
 });
 $("todoIn").addEventListener("keydown", e => {
   if (e.key === "Enter" && e.target.value.trim()){
-    const a = loadTodos(); a.push({ t: e.target.value.trim(), ok: false });
-    saveTodos(a); e.target.value = ""; renderTodos();
+    const a = store.get("semwall.todos", []); a.push({ t: e.target.value.trim(), ok: false });
+    store.set("semwall.todos", a); e.target.value = ""; renderTodos();
   }
 });
 
-/* main loop */
+function renderAll(t){ renderPills(t); renderNow(t); renderToday(t); renderWeek(t); renderAsk(); }
 let lastMinute = -1;
 function tick(){
   const t = new Date();
   renderClock(t);
-  if (t.getMinutes() !== lastMinute){
-    lastMinute = t.getMinutes();
-    renderPills(t); renderNow(t); renderToday(t); renderWeek(t); renderAsk();
-  } else if (t.getSeconds() % 15 === 0){
-    renderNow(t);
-  }
+  if (t.getMinutes() !== lastMinute){ lastMinute = t.getMinutes(); renderAll(t); }
+  else if (t.getSeconds() % 15 === 0) renderNow(t);
 }
 tick(); renderTodos();
 setInterval(tick, 1000);
-
-/* pick up changes pushed to GitHub */
 setInterval(() => location.reload(), CONFIG.refreshMinutes * 60000);
 </script>
 </body>
