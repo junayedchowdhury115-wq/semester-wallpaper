@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semester Wallpaper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+/* =====================================================================
+   YOUR SCHEDULE — edit only this part.
+   Days: Sun Mon Tue Wed Thu (Fri, Sat are off).
+   week: "all" = every week, "A" = odd weeks, "B" = even weeks (for labs).
+   ===================================================================== */
+const CONFIG = {
+  name: "Junayed",
+  isSample: true,                 // set to false once the real routine is in
+  semesterStart: "2027-01-02",    // week 1 starts here (used for A/B lab weeks)
+  countdowns: [                   // shown at top right
+    { label: "Classes begin",  date: "2027-01-02" },
+    { label: "Term finals",    date: "2027-05-15" }
+  ],
+  courses: {
+    "CE 311": { name: "Structural Analysis & Design II", color: "#7dd3fc" },
+    "CE 341": { name: "Principles of Soil Mechanics",    color: "#a78bfa" },
+    "CE 351": { name: "Transportation Engineering I",    color: "#f472b6" },
+    "CE 331": { name: "Environmental Engineering I",     color: "#34d399" },
+    "CE 361": { name: "Engineering Hydrology",           color: "#fbbf24" },
+    "CE 342": { name: "Geotechnical Engineering Lab",    color: "#a78bfa" },
+    "CE 332": { name: "Environmental Engineering Lab",   color: "#34d399" }
+  },
+  week: {
+    Sun: [
+      { course: "CE 311", start: "08:00", end: "08:50", room: "Room 401" },
+      { course: "CE 341", start: "09:00", end: "09:50", room: "Room 402" },
+      { course: "CE 351", start: "11:00", end: "11:50", room: "Room 305" },
+      { course: "CE 342", start: "14:30", end: "17:00", room: "Geotech Lab", week: "A" },
+      { course: "CE 332", start: "14:30", end: "17:00", room: "Env Lab",     week: "B" }
+    ],
+    Mon: [
+      { course: "CE 331", start: "08:00", end: "08:50", room: "Room 401" },
+      { course: "CE 361", start: "10:00", end: "10:50", room: "Room 402" },
+      { course: "CE 311", start: "12:00", end: "12:50", room: "Room 401" }
+    ],
+    Tue: [
+      { course: "CE 341", start: "08:00", end: "08:50", room: "Room 402" },
+      { course: "CE 351", start: "09:00", end: "09:50", room: "Room 305" },
+      { course: "CE 331", start: "10:00", end: "10:50", room: "Room 401" }
+    ],
+    Wed: [
+      { course: "CE 361", start: "09:00", end: "09:50", room: "Room 402" },
+      { course: "CE 311", start: "10:00", end: "10:50", room: "Room 401" },
+      { course: "CE 332", start: "14:30", end: "17:00", room: "Env Lab",     week: "A" },
+      { course: "CE 342", start: "14:30", end: "17:00", room: "Geotech Lab", week: "B" }
+    ],
+    Thu: [
+      { course: "CE 351", start: "08:00", end: "08:50", room: "Room 305" },
+      { course: "CE 341", start: "11:00", end: "11:50", room: "Room 402" },
+      { course: "CE 361", start: "12:00", end: "12:50", room: "Room 402" }
+    ]
+  },
+  // Check GitHub for an updated version this often (minutes)
+  refreshMinutes: 20
+};
+</script>
+<style>
+  :root{
+    --bg:#07080d; --ink:#eef1ff; --mute:#8b90a8; --dim:#4b4f66;
+    --glass:rgba(255,255,255,.045); --line:rgba(255,255,255,.09);
+    --accent:#7dd3fc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
+    font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden}
+
+  /* background */
+  .aurora{position:absolute;inset:-20%;filter:blur(90px);opacity:.55;pointer-events:none}
+  .aurora i{position:absolute;border-radius:50%;animation:drift 38s ease-in-out infinite alternate}
+  .aurora i:nth-child(1){width:900px;height:700px;left:55%;top:-5%;background:#1e3a8a}
+  .aurora i:nth-child(2){width:700px;height:600px;left:75%;top:45%;background:#5b21b6;animation-duration:46s}
+  .aurora i:nth-child(3){width:600px;height:500px;left:30%;top:70%;background:#0e7490;animation-duration:52s}
+  @keyframes drift{to{transform:translate(-120px,80px) scale(1.15)}}
+  .grain{position:absolute;inset:0;pointer-events:none;opacity:.06;
+    background-image:radial-gradient(rgba(255,255,255,.9) 1px,transparent 1px);background-size:3px 3px}
+  .gridlines{position:absolute;inset:0;pointer-events:none;opacity:.35;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:96px 96px;mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 70%)}
+
+  /* layout: left 180px kept free for desktop icons */
+  .wrap{position:absolute;left:200px;right:64px;top:56px;bottom:84px;display:grid;
+    grid-template-columns:1fr 460px;grid-template-rows:auto 1fr;gap:28px}
+
+  .card{background:var(--glass);border:1px solid var(--line);border-radius:22px;
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .label{font:600 12px/1 "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+
+  /* hero */
+  .hero{grid-column:1/2;display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+  .greet{font-size:22px;color:var(--mute);font-weight:400;margin-bottom:6px}
+  .greet b{color:var(--ink);font-weight:500}
+  .clock{font-size:168px;font-weight:300;line-height:.88;letter-spacing:-.04em}
+  .clock .sec{font-size:44px;color:var(--dim);letter-spacing:0;margin-left:10px;font-weight:400}
+  .clock .ampm{font-size:40px;color:var(--mute);margin-left:6px;font-weight:400;letter-spacing:0}
+  .date{font-size:24px;margin-top:14px;color:var(--ink);font-weight:400}
+  .date span{color:var(--mute)}
+  .pills{display:flex;gap:10px;margin-top:16px}
+  .pill{font:500 13px/1 "JetBrains Mono",monospace;padding:8px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+  .pill.hot{color:#07080d;background:var(--accent);border-color:transparent}
+  .sample{color:#fbbf24;border-color:rgba(251,191,36,.4)}
+
+  .countdowns{display:flex;flex-direction:column;gap:12px;min-width:300px}
+  .cd{padding:16px 20px;display:flex;align-items:baseline;justify-content:space-between;gap:20px}
+  .cd .n{font-size:40px;font-weight:500;letter-spacing:-.02em}
+  .cd .n small{font-size:15px;color:var(--mute);margin-left:4px;font-weight:400}
+
+  /* now card */
+  .side{grid-column:2/3;grid-row:1/3;display:flex;flex-direction:column;gap:22px;min-height:0}
+  .now{padding:26px 28px;position:relative;overflow:hidden}
+  .now::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--accent))}
+  .now .state{display:flex;align-items:center;gap:10px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--c,var(--accent));box-shadow:0 0 14px var(--c,var(--accent));animation:pulse 2s infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  .now h2{font-size:44px;font-weight:600;letter-spacing:-.02em;margin-top:14px}
+  .now .cname{font-size:18px;color:var(--mute);margin-top:4px}
+  .now .meta{display:flex;justify-content:space-between;margin-top:22px;font-size:16px;color:var(--mute)}
+  .now .meta b{color:var(--ink);font-weight:500}
+  .bar{height:6px;border-radius:9px;background:rgba(255,255,255,.08);margin-top:14px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--c,var(--accent));border-radius:9px;transition:width 1s}
+  .big{font:600 30px/1 "JetBrains Mono",monospace;color:var(--c,var(--accent))}
+
+  /* today list */
+  .today{padding:22px 24px;flex:1;min-height:0;display:flex;flex-direction:column}
+  .today ul{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+  .today li{display:grid;grid-template-columns:96px 1fr auto;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;font-size:16px}
+  .today li .t{font:400 14px "JetBrains Mono",monospace;color:var(--mute)}
+  .today li .r{font-size:13px;color:var(--mute)}
+  .today li.done{opacity:.35}
+  .today li.live{background:rgba(255,255,255,.07)}
+  .today li .code{display:flex;align-items:center;gap:10px;font-weight:500}
+  .today li .code i{width:8px;height:8px;border-radius:2px;background:var(--c)}
+  .empty{color:var(--mute);font-size:16px;margin-top:18px;line-height:1.5}
+
+  /* ask claude */
+  .ask{padding:18px 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .ask .label{width:100%;margin-bottom:4px}
+  .btn{font:500 14px "Space Grotesk",sans-serif;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);
+    padding:9px 14px;border-radius:10px;cursor:pointer;transition:.2s}
+  .btn:hover{background:rgba(217,119,87,.22);border-color:rgba(217,119,87,.6)}
+  .btn.main{background:#d97757;border-color:#d97757;color:#fff}
+  .btn.main:hover{background:#e08a6c}
+
+  /* bottom: week + todo */
+  .bottom{grid-column:1/2;display:grid;grid-template-columns:1fr 340px;gap:22px;min-height:0;align-self:end}
+  .weekcard{padding:22px 24px 18px}
+  .week{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+  .day{border-radius:14px;padding:12px;min-height:250px;border:1px solid transparent;display:flex;flex-direction:column;gap:6px}
+  .day.is-today{background:rgba(255,255,255,.05);border-color:var(--line)}
+  .day h4{font:600 13px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--mute);margin-bottom:6px;display:flex;justify-content:space-between}
+  .day.is-today h4{color:var(--accent)}
+  .slot{border-radius:9px;padding:8px 10px;background:color-mix(in srgb,var(--c) 13%,transparent);border-left:3px solid var(--c)}
+  .slot .c{font-weight:600;font-size:15px}
+  .slot .tt{font:400 12px "JetBrains Mono",monospace;color:var(--mute);margin-top:2px}
+  .slot.off{opacity:.28}
+  .slot.live{box-shadow:0 0 0 1px var(--c),0 0 22px color-mix(in srgb,var(--c) 45%,transparent)}
+  .wk{font:500 11px "JetBrains Mono",monospace;color:var(--c);margin-left:6px}
+
+  .todo{padding:22px 22px 16px;display:flex;flex-direction:column;min-height:0}
+  .todo ul{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:4px;overflow:auto;flex:1}
+  .todo li{display:flex;align-items:center;gap:10px;font-size:15px;padding:7px 4px;border-radius:8px;cursor:pointer}
+  .todo li:hover{background:rgba(255,255,255,.04)}
+  .todo li .box{width:17px;height:17px;border-radius:5px;border:1.5px solid var(--dim);flex:none;display:grid;place-items:center;font-size:11px}
+  .todo li.ok{color:var(--dim);text-decoration:line-through}
+  .todo li.ok .box{background:var(--accent);border-color:var(--accent);color:#07080d}
+  .todo li .x{margin-left:auto;color:var(--dim);opacity:0;font-size:14px}
+  .todo li:hover .x{opacity:1}
+  .todo input{margin-top:10px;width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;color:var(--ink);font:400 14px "Space Grotesk",sans-serif;outline:none}
+  .todo input:focus{border-color:var(--accent)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="aurora"><i></i><i></i><i></i></div>
+  <div class="gridlines"></div>
+  <div class="grain"></div>
+
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <div class="greet" id="greet"></div>
+        <div class="clock" id="clock"></div>
+        <div class="date" id="date"></div>
+        <div class="pills" id="pills"></div>
+      </div>
+      <div class="countdowns" id="countdowns"></div>
+    </section>
+
+    <aside class="side">
+      <div class="card now" id="now"></div>
+      <div class="card today">
+        <div class="label" id="todayLabel">Today</div>
+        <ul id="todayList"></ul>
+      </div>
+      <div class="card ask" id="ask"></div>
+    </aside>
+
+    <section class="bottom">
+      <div class="card weekcard">
+        <div class="label" id="weekLabel">This week</div>
+        <div class="week" id="week"></div>
+      </div>
+      <div class="card todo">
+        <div class="label">To-do</div>
+        <ul id="todoList"></ul>
+        <input id="todoIn" placeholder="+ Add a task and press Enter" maxlength="60">
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+const DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const DAY_FULL = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,"0");
+const mins = s => { const [h,m] = s.split(":").map(Number); return h*60+m; };
+const fmt12 = s => { let [h,m] = s.split(":").map(Number); const ap = h>=12?"PM":"AM"; h = h%12||12; return `${h}:${pad(m)} ${ap}`; };
+const color = c => (CONFIG.courses[c]||{}).color || "#7dd3fc";
+const cname = c => (CONFIG.courses[c]||{}).name || "";
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+
+/* fit 1920x1080 stage to any screen */
+function fit(){
+  const s = Math.min(innerWidth/1920, innerHeight/1080);
+  const st = $("stage");
+  st.style.transform = `scale(${s})`;
+  st.style.left = (innerWidth - 1920*s)/2 + "px";
+  st.style.top  = (innerHeight - 1080*s)/2 + "px";
+}
+addEventListener("resize", fit); fit();
+
+function dayStart(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function parseDate(s){ const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); }
+
+/* Sunday of week 1: the start date's week, or the next Sunday if it starts on Fri/Sat */
+function weekOneSunday(){
+  const s = parseDate(CONFIG.semesterStart);
+  if (s.getDay() >= 5) s.setDate(s.getDate() + (7 - s.getDay()));
+  else s.setDate(s.getDate() - s.getDay());
+  return s;
+}
+/* week number since semester start; A = odd, B = even */
+function weekInfo(d){
+  const s0 = weekOneSunday();
+  const diff = Math.floor((dayStart(d) - s0) / 864e5);
+  if (diff < 0) return { n: 0, ab: "A", before: true };
+  const n = Math.floor(diff/7) + 1;
+  return { n, ab: n % 2 ? "A" : "B", before: false };
+}
+function classesOn(d){
+  if (dayStart(d) < parseDate(CONFIG.semesterStart)) return [];
+  const list = CONFIG.week[DAYS[d.getDay()]] || [];
+  const w = weekInfo(d);
+  return list.filter(c => !c.week || c.week === "all" || c.week === w.ab)
+             .sort((a,b) => mins(a.start) - mins(b.start));
+}
+/* find the next class after time t (searching up to 2 weeks ahead) */
+function nextClass(t){
+  for (let i = 0; i < 60; i++){
+    const d = new Date(dayStart(t)); d.setDate(d.getDate() + i);
+    const nowM = i === 0 ? t.getHours()*60 + t.getMinutes() : -1;
+    const hit = classesOn(d).find(c => mins(c.start) > nowM);
+    if (hit) return { cls: hit, day: d, offset: i };
+  }
+  return null;
+}
+function human(ms){
+  const m = Math.max(0, Math.round(ms/60000));
+  if (m < 60) return `${m} min`;
+  const h = Math.floor(m/60), r = m%60;
+  if (h < 24) return r ? `${h}h ${r}m` : `${h}h`;
+  const d = Math.floor(h/24), rh = h%24;
+  return rh ? `${d}d ${rh}h` : `${d}d`;
+}
+
+function renderClock(t){
+  let h = t.getHours(); const ap = h>=12 ? "PM":"AM"; h = h%12||12;
+  $("clock").innerHTML = `${h}:${pad(t.getMinutes())}<span class="ampm">${ap}</span>`;
+  const hr = t.getHours();
+  const part = hr < 5 ? "Up late" : hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening";
+  $("greet").innerHTML = `${part}, <b>${esc(CONFIG.name)}</b>`;
+  $("date").innerHTML = `${DAY_FULL[t.getDay()]} <span>· ${t.getDate()} ${MONTHS[t.getMonth()]} ${t.getFullYear()}</span>`;
+}
+
+function renderPills(t){
+  const w = weekInfo(t);
+  let html = w.before ? `<span class="pill">Before semester</span>`
+                      : `<span class="pill hot">Week ${w.n}</span><span class="pill">Lab week ${w.ab}</span>`;
+  if (CONFIG.isSample) html += `<span class="pill sample">Sample routine</span>`;
+  $("pills").innerHTML = html;
+
+  $("countdowns").innerHTML = CONFIG.countdowns.map(c => {
+    const days = Math.ceil((parseDate(c.date) - dayStart(t)) / 864e5);
+    if (days < 0) return "";
+    return `<div class="card cd"><span class="label">${esc(c.label)}</span>
+            <span class="n">${days === 0 ? "Today" : days}<small>${days === 0 ? "" : days === 1 ? "day" : "days"}</small></span></div>`;
+  }).join("");
+}
+
+let currentCourse = null;
+function renderNow(t){
+  const nowM = t.getHours()*60 + t.getMinutes() + t.getSeconds()/60;
+  const today = classesOn(t);
+  const live = today.find(c => nowM >= mins(c.start) && nowM < mins(c.end));
+  const el = $("now");
+  if (live){
+    currentCourse = live.course;
+    const total = mins(live.end) - mins(live.start), gone = nowM - mins(live.start);
+    const endAt = new Date(dayStart(t).getTime() + mins(live.end)*60000);
+    el.style.setProperty("--c", color(live.course));
+    el.innerHTML = `<div class="state"><span class="dot"></span><span class="label">In class now</span></div>
+      <h2>${esc(live.course)}</h2><div class="cname">${esc(cname(live.course))}</div>
+      <div class="meta"><span>${esc(live.room||"")}</span><span>ends in <b>${human(endAt - t)}</b></span></div>
+      <div class="bar"><i style="width:${(gone/total*100).toFixed(1)}%"></i></div>`;
+    return;
+  }
+  const nx = nextClass(t);
+  if (!nx){ currentCourse = null; el.innerHTML = `<span class="label">No classes found</span>`; return; }
+  currentCourse = nx.cls.course;
+  const at = new Date(nx.day.getTime() + mins(nx.cls.start)*60000);
+  const when = nx.offset === 0 ? "Today" : nx.offset === 1 ? "Tomorrow" : DAY_FULL[nx.day.getDay()];
+  el.style.setProperty("--c", color(nx.cls.course));
+  el.innerHTML = `<div class="state"><span class="label">Next class</span></div>
+    <h2>${esc(nx.cls.course)}</h2><div class="cname">${esc(cname(nx.cls.course))}</div>
+    <div class="meta"><span>${when} · <b>${fmt12(nx.cls.start)}</b> · ${esc(nx.cls.room||"")}</span></div>
+    <div style="margin-top:18px" class="big">in ${human(at - t)}</div>`;
+}
+
+function renderToday(t){
+  const nowM = t.getHours()*60 + t.getMinutes();
+  let d = t, list = classesOn(t), label = "Today";
+  const isOff = list.length === 0 || nowM >= mins(list[list.length-1].end);
+  if (isOff){
+    const nx = nextClass(t);
+    if (nx){ d = nx.day; list = classesOn(d); label = nx.offset === 1 ? "Tomorrow" : `Next class day · ${DAY_FULL[d.getDay()]}`; }
+  }
+  $("todayLabel").textContent = label;
+  if (!list.length){ $("todayList").innerHTML = `<div class="empty">Nothing scheduled.</div>`; return; }
+  const sameDay = dayStart(d).getTime() === dayStart(t).getTime();
+  $("todayList").innerHTML = list.map(c => {
+    const s = mins(c.start), e = mins(c.end);
+    const cls = sameDay ? (nowM >= e ? "done" : nowM >= s ? "live" : "") : "";
+    return `<li class="${cls}" style="--c:${color(c.course)}">
+      <span class="t">${fmt12(c.start)}</span>
+      <span class="code"><i></i>${esc(c.course)}</span>
+      <span class="r">${esc(c.room||"")}</span></li>`;
+  }).join("");
+}
+
+function renderWeek(t){
+  const w = weekInfo(t);
+  // show the week that has the next class (so on Fri/Sat you see the coming week)
+  const nx = nextClass(t);
+  const ref = ((t.getDay() >= 5 || classesOn(t).length === 0) && nx) ? nx.day : t;
+  const sunday = new Date(dayStart(ref)); sunday.setDate(sunday.getDate() - sunday.getDay());
+  const refW = weekInfo(sunday);
+  $("weekLabel").textContent = refW.before ? "Weekly routine" : `Week ${refW.n} · Lab week ${refW.ab}`;
+  const nowM = t.getHours()*60 + t.getMinutes();
+  let html = "";
+  for (let i = 0; i < 5; i++){
+    const d = new Date(sunday); d.setDate(d.getDate() + i);
+    const isToday = dayStart(d).getTime() === dayStart(t).getTime();
+    const all = (CONFIG.week[DAYS[i]] || []).slice().sort((a,b) => mins(a.start)-mins(b.start));
+    const ab = weekInfo(d).ab;
+    html += `<div class="day ${isToday ? "is-today" : ""}"><h4><span>${DAYS[i].toUpperCase()}</span><span>${d.getDate()}</span></h4>`;
+    html += all.map(c => {
+      const off = c.week && c.week !== "all" && c.week !== ab;
+      const live = isToday && !off && nowM >= mins(c.start) && nowM < mins(c.end);
+      const tag = c.week && c.week !== "all" ? `<span class="wk">wk ${c.week}</span>` : "";
+      return `<div class="slot ${off ? "off" : ""} ${live ? "live" : ""}" style="--c:${color(c.course)}">
+        <div class="c">${esc(c.course)}${tag}</div><div class="tt">${fmt12(c.start)}</div><div class="tt">${esc(c.room||"")}</div></div>`;
+    }).join("");
+    html += `</div>`;
+  }
+  $("week").innerHTML = html;
+}
+
+/* Ask Claude buttons — open Claude in your browser */
+function openClaude(q){
+  const url = "https://claude.ai/new" + (q ? "?q=" + encodeURIComponent(q) : "");
+  window.open(url, "_blank");
+}
+function renderAsk(){
+  const c = currentCourse;
+  const n = c ? `${c} (${cname(c)})` : "my next class";
+  $("ask").innerHTML = `<span class="label">Ask Claude</span>
+    <button class="btn main" data-q="">Open Claude</button>
+    <button class="btn" data-q="I'm a BUET civil engineering student. Give me a quick 10-minute revision of the key ideas for ${esc(n)}.">Revise ${esc(c||"next class")}</button>
+    <button class="btn" data-q="Quiz me with 5 MCQs on ${esc(n)}, one at a time.">Quiz me</button>
+    <button class="btn" data-q="Help me plan my study time for today around my classes.">Plan my day</button>`;
+}
+$("ask").addEventListener("click", e => {
+  const b = e.target.closest(".btn"); if (b) openClaude(b.dataset.q);
+});
+
+/* to-do list, saved in this browser */
+const KEY = "semwall.todos";
+function loadTodos(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch(e){ return window._todos || []; } }
+function saveTodos(a){ window._todos = a; try { localStorage.setItem(KEY, JSON.stringify(a)); } catch(e){} }
+function renderTodos(){
+  const a = loadTodos();
+  $("todoList").innerHTML = a.length ? a.map((x,i) =>
+    `<li class="${x.ok ? "ok" : ""}" data-i="${i}"><span class="box">${x.ok ? "✓" : ""}</span>${esc(x.t)}<span class="x" data-del="${i}">✕</span></li>`
+  ).join("") : `<div class="empty" style="margin-top:4px;font-size:14px">No tasks. Add one below.</div>`;
+}
+$("todoList").addEventListener("click", e => {
+  const a = loadTodos();
+  const del = e.target.closest("[data-del]");
+  if (del){ a.splice(+del.dataset.del, 1); saveTodos(a); renderTodos(); return; }
+  const li = e.target.closest("li"); if (!li) return;
+  a[+li.dataset.i].ok = !a[+li.dataset.i].ok; saveTodos(a); renderTodos();
+});
+$("todoIn").addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.value.trim()){
+    const a = loadTodos(); a.push({ t: e.target.value.trim(), ok: false });
+    saveTodos(a); e.target.value = ""; renderTodos();
+  }
+});
+
+/* main loop */
+let lastMinute = -1;
+function tick(){
+  const t = new Date();
+  renderClock(t);
+  if (t.getMinutes() !== lastMinute){
+    lastMinute = t.getMinutes();
+    renderPills(t); renderNow(t); renderToday(t); renderWeek(t); renderAsk();
+  } else if (t.getSeconds() % 15 === 0){
+    renderNow(t);
+  }
+}
+tick(); renderTodos();
+setInterval(tick, 1000);
+
+/* pick up changes pushed to GitHub */
+setInterval(() => location.reload(), CONFIG.refreshMinutes * 60000);
+</script>
+</body>
+</html>
