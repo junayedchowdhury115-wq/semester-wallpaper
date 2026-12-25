@@ -542,7 +542,11 @@ loadSchedule().then(() => {
   tick(); renderTodos();
   setInterval(tick, 1000);
 });
-setInterval(() => location.reload(), CONFIG.refreshMinutes * 60000);
+// reload with a fresh address so GitHub's cache can't serve an old copy
+setInterval(() => {
+  const u = new URL(location.href); u.searchParams.set("v", Date.now());
+  location.replace(u.href);
+}, CONFIG.refreshMinutes * 60000);
 </script>
 </body>
 </html>
