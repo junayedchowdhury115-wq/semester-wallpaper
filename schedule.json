@@ -1,7 +1,7 @@
 {
   "name": "Junayed",
-  "title": "L3-T2 \u00b7 CE Section B \u00b7 Room 202",
-  "defaultGroup": "B1",
+  "title": "L3-T2 · CE Section B · Room 202",
+  "defaultGroup": "B2",
   "semesterStart": "2027-01-02",
   "classDays": [
     "Sat",
@@ -18,10 +18,6 @@
   ],
   "backgroundImage": "",
   "courses": {
-    "CT": {
-      "name": "Class Test (reserved)",
-      "color": "#facc15"
-    },
     "WRE 311": {
       "name": "",
       "color": "#22d3ee"
@@ -57,11 +53,6 @@
   },
   "week": {
     "Sat": [
-      {
-        "course": "CT",
-        "start": "08:00",
-        "end": "08:50"
-      },
       {
         "course": "WRE 311",
         "start": "09:00",
@@ -205,5 +196,13 @@
     ]
   },
   "personal": {},
-  "events": []
+  "events": [
+    {
+      "date": "2026-12-25",
+      "type": "tuition",
+      "title": "Fahmid",
+      "start": "14:00",
+      "end": "17:00"
+    }
+  ]
 }
