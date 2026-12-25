@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit my wallpaper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#030b12;--card:#0a1c28;--ink:#e9f7ff;--mute:#7fa3b5;--line:rgba(94,234,212,.16);--cyan:#22d3ee;--fire:#ff8a3d}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(ellipse 70% 50% at 50% -10%,#0f4c63,transparent 70%),var(--bg);color:var(--ink);
+    font:15px/1.45 "Space Grotesk",system-ui,sans-serif;min-height:100vh;padding:32px 20px 120px}
+  main{max-width:980px;margin:0 auto}
+  h1{font:600 32px "Chakra Petch",sans-serif}
+  .lead{color:var(--mute);margin-top:6px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:22px}
+  h2{font:600 19px "Chakra Petch",sans-serif;margin-bottom:4px}
+  .hint{color:var(--mute);font-size:13.5px;margin-bottom:14px}
+  label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+  input,select{width:100%;background:#061520;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:9px 10px;font:inherit;outline:none}
+  input:focus,select:focus{border-color:var(--cyan)}
+  input[type=color]{padding:2px;height:38px;cursor:pointer}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:1fr 1fr}
+  .row{display:grid;gap:8px;align-items:end;margin-bottom:8px}
+  .r-course{grid-template-columns:130px 1fr 70px 40px}
+  .r-class{grid-template-columns:130px 135px 135px 1fr 125px 40px}
+  .r-cd{grid-template-columns:1fr 170px 40px}
+  .row .lbl{display:none}
+  .row:first-of-type .lbl{display:block}
+  .del{height:38px;border-radius:8px;background:none;border:1px solid var(--line);color:var(--mute);cursor:pointer;font-size:16px}
+  .del:hover{border-color:#f87171;color:#f87171}
+  .add{margin-top:6px;background:rgba(34,211,238,.08);border:1px dashed var(--line);color:var(--cyan);padding:9px 14px;border-radius:8px;cursor:pointer;font:500 14px inherit}
+  .add:hover{border-color:var(--cyan)}
+  .tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+  .tab{padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer;font:600 14px "Chakra Petch",sans-serif}
+  .tab.on{background:var(--cyan);color:#02141c;border-color:var(--cyan)}
+  .tab small{opacity:.7;margin-left:4px}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(3,11,18,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:14px 20px}
+  .bar .in{max-width:980px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .btn{padding:11px 18px;border-radius:10px;border:1px solid var(--line);background:rgba(34,211,238,.08);color:var(--ink);cursor:pointer;font:600 15px inherit}
+  .btn:hover{border-color:var(--cyan)}
+  .btn.main{background:linear-gradient(90deg,#ff7a2a,#ffb347);color:#1a0a02;border:0}
+  .status{color:var(--mute);font-size:13.5px;margin-left:auto}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;place-items:center;padding:20px;z-index:9}
+  .modal.on{display:grid}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;max-width:560px}
+  .box h3{font:600 22px "Chakra Petch",sans-serif;margin-bottom:12px}
+  .box ol{padding-left:20px;display:grid;gap:8px;margin:10px 0 18px}
+  .box b{color:var(--fire)}
+  .muted{color:var(--mute);font-size:13.5px}
+  @media (max-width:760px){.g2,.r-class,.r-course,.r-cd{grid-template-columns:1fr 1fr}.row .lbl{display:block}}
+</style>
+</head>
+<body>
+<main>
+  <h1>✎ Edit my wallpaper</h1>
+  <p class="lead">Change anything below, press <b style="color:var(--fire)">Preview</b> to check it, then <b style="color:var(--fire)">Save to GitHub</b>. Your wallpaper updates within about 20 minutes.</p>
+
+  <section>
+    <h2>Basics</h2>
+    <div class="grid g2">
+      <div><label>Your name (for the greeting)</label><input id="name"></div>
+      <div><label>Line under the date</label><input id="title"></div>
+      <div><label>Semester start date (week 1)</label><input id="semesterStart" type="date"></div>
+      <div><label>Default sub-section</label><select id="defaultGroup"><option>B1</option><option>B2</option></select></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Courses</h2>
+    <p class="hint">Each course code gets a name (optional) and a color. Add a course here first, then use it in the routine below.</p>
+    <div id="courses"></div>
+    <button class="add" id="addCourse">+ Add course</button>
+  </section>
+
+  <section>
+    <h2>Weekly routine</h2>
+    <p class="hint">Pick a day, then edit its classes. "Who" is the teacher. "For" = whole section, or only B1 / B2.</p>
+    <div class="tabs" id="tabs"></div>
+    <div id="classes"></div>
+    <button class="add" id="addClass">+ Add class</button>
+  </section>
+
+  <section>
+    <h2>Countdowns</h2>
+    <p class="hint">Shown at the top of the wallpaper. They hide by themselves once the date has passed.</p>
+    <div id="cds"></div>
+    <button class="add" id="addCd">+ Add countdown</button>
+  </section>
+</main>
+
+<div class="bar"><div class="in">
+  <button class="btn" id="preview">👁 Preview</button>
+  <button class="btn main" id="save">⬆ Save to GitHub</button>
+  <button class="btn" id="reset">↺ Undo all changes</button>
+  <span class="status" id="status">Loading…</span>
+</div></div>
+
+<div class="modal" id="modal"><div class="box">
+  <h3>Almost done: paste it into GitHub</h3>
+  <p class="muted">Your new schedule is copied. A GitHub page just opened in a new tab.</p>
+  <ol>
+    <li>On that page, click inside the big text box.</li>
+    <li>Press <b>Ctrl + A</b> (select all), then <b>Ctrl + V</b> (paste).</li>
+    <li>Click the green <b>Commit changes…</b> button, then <b>Commit changes</b> again.</li>
+  </ol>
+  <p class="muted">That's it. The wallpaper picks it up within ~20 minutes (or reload it in Lively).<br>If the tab didn't open: <a id="ghLink" style="color:var(--cyan)" target="_blank">open it here</a>.</p>
+  <div style="display:flex;gap:10px;margin-top:18px">
+    <button class="btn" id="copyAgain">Copy again</button>
+    <button class="btn main" id="closeModal">Done</button>
+  </div>
+</div></div>
+
+<script>
+const REPO = "junayedchowdhury115-wq/semester-wallpaper";
+const EDIT_URL = `https://github.com/${REPO}/edit/main/schedule.json`;
+const DAYS = ["Sat","Sun","Mon","Tue","Wed","Thu","Fri"];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let D = null, ORIGINAL = "", day = "Sat";
+
+async function load(){
+  try {
+    const r = await fetch("schedule.json?t=" + Date.now(), { cache: "no-store" });
+    D = await r.json();
+  } catch(e){ $("status").textContent = "Couldn't load schedule.json. Open this page from the GitHub Pages link."; return; }
+  D.week = D.week || {}; D.courses = D.courses || {}; D.countdowns = D.countdowns || [];
+  for (const d of Object.keys(D.week)) D.week[d].sort((a,b) => a.start.localeCompare(b.start));
+  ORIGINAL = JSON.stringify(collect());
+  try { const draft = localStorage.getItem("semwall.draft"); if (draft) { D = JSON.parse(draft); } } catch(e){}
+  D.week = D.week || {}; D.courses = D.courses || {}; D.countdowns = D.countdowns || [];
+  D.classDays = D.classDays || ["Sat","Sun","Mon","Tue","Wed"];
+  day = D.classDays[0];
+  render(); status();
+}
+
+function status(){
+  const changed = JSON.stringify(collect()) !== ORIGINAL;
+  $("status").textContent = changed ? "● Unsaved changes" : "✓ Same as your live wallpaper";
+  $("status").style.color = changed ? "var(--fire)" : "var(--mute)";
+}
+
+function render(){
+  ["name","title","semesterStart","defaultGroup"].forEach(k => $(k).value = D[k] || "");
+  // courses
+  $("courses").innerHTML = Object.entries(D.courses).map(([code, c]) => `
+    <div class="row r-course">
+      <div><label class="lbl">Code</label><input data-f="code" value="${esc(code)}"></div>
+      <div><label class="lbl">Full name (optional)</label><input data-f="name" value="${esc(c.name)}"></div>
+      <div><label class="lbl">Color</label><input data-f="color" type="color" value="${esc(c.color || "#22d3ee")}"></div>
+      <button class="del" title="Remove">✕</button>
+    </div>`).join("");
+  // day tabs
+  $("tabs").innerHTML = DAYS.map(d => {
+    const n = (D.week[d] || []).length;
+    return `<button class="tab ${d === day ? "on" : ""}" data-d="${d}">${d}${n ? `<small>${n}</small>` : ""}</button>`;
+  }).join("");
+  // classes
+  const codes = Object.keys(D.courses);
+  const list = (D.week[day] || []).slice().sort((a,b) => a.start.localeCompare(b.start));
+  D.week[day] = list;
+  $("classes").innerHTML = list.length ? list.map(c => `
+    <div class="row r-class">
+      <div><label class="lbl">Course</label><select data-f="course">${codes.map(k => `<option ${k === c.course ? "selected" : ""}>${esc(k)}</option>`).join("")}</select></div>
+      <div><label class="lbl">Starts</label><input data-f="start" type="time" value="${esc(c.start)}"></div>
+      <div><label class="lbl">Ends</label><input data-f="end" type="time" value="${esc(c.end)}"></div>
+      <div><label class="lbl">Who</label><input data-f="who" value="${esc(c.who)}" placeholder="Teacher (optional)"></div>
+      <div><label class="lbl">For</label><select data-f="group">${["all","B1","B2"].map(g => `<option value="${g}" ${(c.group || "all") === g ? "selected" : ""}>${g === "all" ? "Everyone" : g}</option>`).join("")}</select></div>
+      <button class="del" title="Remove">✕</button>
+    </div>`).join("") : `<p class="muted" style="margin-bottom:8px">No classes on ${day}.</p>`;
+  // countdowns
+  $("cds").innerHTML = D.countdowns.map(c => `
+    <div class="row r-cd">
+      <div><label class="lbl">Label</label><input data-f="label" value="${esc(c.label)}"></div>
+      <div><label class="lbl">Date</label><input data-f="date" type="date" value="${esc(c.date)}"></div>
+      <button class="del" title="Remove">✕</button>
+    </div>`).join("");
+}
+
+/* read the form back into D */
+function readForm(){
+  ["name","title","semesterStart","defaultGroup"].forEach(k => D[k] = $(k).value);
+  const courses = {};
+  $("courses").querySelectorAll(".row").forEach(r => {
+    const code = r.querySelector('[data-f=code]').value.trim();
+    if (code) courses[code] = { name: r.querySelector('[data-f=name]').value.trim(), color: r.querySelector('[data-f=color]').value };
+  });
+  D.courses = courses;
+  D.week[day] = [...$("classes").querySelectorAll(".row")].map(r => {
+    const g = f => r.querySelector(`[data-f=${f}]`).value.trim();
+    const o = { course: g("course"), start: g("start"), end: g("end") };
+    if (g("who")) o.who = g("who");
+    if (g("group") !== "all") o.group = g("group");
+    return o;
+  }).filter(o => o.course && o.start && o.end);
+  D.countdowns = [...$("cds").querySelectorAll(".row")].map(r => ({
+    label: r.querySelector('[data-f=label]').value.trim(), date: r.querySelector('[data-f=date]').value
+  })).filter(c => c.label && c.date);
+}
+function collect(){
+  const out = JSON.parse(JSON.stringify(D));
+  for (const d of Object.keys(out.week)) if (!out.week[d].length) delete out.week[d];
+  out.classDays = DAYS.filter(d => out.week[d] && out.week[d].length);
+  return out;
+}
+function saveDraft(){ readForm(); try { localStorage.setItem("semwall.draft", JSON.stringify(collect())); } catch(e){} status(); }
+
+document.addEventListener("input", saveDraft);
+document.addEventListener("change", saveDraft);
+document.addEventListener("click", e => {
+  const t = e.target;
+  if (t.closest(".tab")){ readForm(); day = t.closest(".tab").dataset.d; render(); return; }
+  if (t.classList.contains("del")){ t.closest(".row").remove(); saveDraft(); render(); return; }
+});
+$("addCourse").onclick = () => { readForm(); let n = 1; while (D.courses["NEW " + n]) n++; D.courses["NEW " + n] = { name: "", color: "#22d3ee" }; render(); saveDraft(); };
+$("addClass").onclick = () => {
+  readForm();
+  const first = Object.keys(D.courses)[0];
+  if (!first){ alert("Add a course first."); return; }
+  (D.week[day] = D.week[day] || []).push({ course: first, start: "08:00", end: "08:50" });
+  render(); saveDraft();
+};
+$("addCd").onclick = () => { readForm(); D.countdowns.push({ label: "New countdown", date: new Date().toISOString().slice(0,10) }); render(); saveDraft(); };
+
+$("preview").onclick = () => {
+  readForm();
+  try { localStorage.setItem("semwall.preview", JSON.stringify(collect())); } catch(e){}
+  window.open("index.html?preview=1", "_blank");
+};
+async function copyJSON(){
+  const text = JSON.stringify(collect(), null, 2) + "\n";
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch(e){
+    const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
+    ta.select(); const ok = document.execCommand("copy"); ta.remove(); return ok;
+  }
+}
+$("save").onclick = async () => {
+  readForm();
+  await copyJSON();
+  window.open(EDIT_URL, "_blank");
+  $("ghLink").href = EDIT_URL;
+  $("modal").classList.add("on");
+};
+$("copyAgain").onclick = copyJSON;
+$("closeModal").onclick = () => {
+  $("modal").classList.remove("on");
+  ORIGINAL = JSON.stringify(collect());
+  try { localStorage.removeItem("semwall.draft"); } catch(e){}
+  status();
+};
+$("reset").onclick = () => {
+  if (!confirm("Throw away your changes and go back to the live wallpaper?")) return;
+  try { localStorage.removeItem("semwall.draft"); } catch(e){}
+  D = JSON.parse(ORIGINAL); render(); status();
+};
+load();
+</script>
+</body>
+</html>

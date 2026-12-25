@@ -15,3 +15,7 @@ A live, interactive class-schedule wallpaper for **Lively Wallpaper** (Windows).
 
 ## Change the schedule
 Edit the `CONFIG` block at the top of `index.html`. The wallpaper re-checks for changes every 20 minutes.
+
+## Edit it yourself
+Open **https://junayedchowdhury115-wq.github.io/semester-wallpaper/editor.html** (or click **✎ Edit schedule** on the wallpaper).
+Change things, press **Preview**, then **Save to GitHub** and follow the 3 steps it shows.

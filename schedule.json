@@ -1,0 +1,207 @@
+{
+  "name": "Junayed",
+  "title": "L3-T2 · CE Section B · Room 202",
+  "defaultGroup": "B1",
+  "semesterStart": "2027-01-02",
+  "classDays": [
+    "Sat",
+    "Sun",
+    "Mon",
+    "Tue",
+    "Wed"
+  ],
+  "countdowns": [
+    {
+      "label": "Classes begin",
+      "date": "2027-01-02"
+    }
+  ],
+  "backgroundImage": "",
+  "courses": {
+    "CT": {
+      "name": "Class Test (reserved)",
+      "color": "#facc15"
+    },
+    "WRE 311": {
+      "name": "",
+      "color": "#22d3ee"
+    },
+    "WRE 312": {
+      "name": "Sessional",
+      "color": "#5eead4"
+    },
+    "CE 316": {
+      "name": "Sessional",
+      "color": "#ff8a3d"
+    },
+    "CE 317": {
+      "name": "",
+      "color": "#7dd3fc"
+    },
+    "CE 319": {
+      "name": "",
+      "color": "#fb923c"
+    },
+    "CE 320": {
+      "name": "Sessional",
+      "color": "#f97316"
+    },
+    "CE 333": {
+      "name": "",
+      "color": "#38bdf8"
+    },
+    "CE 351": {
+      "name": "",
+      "color": "#fbbf24"
+    }
+  },
+  "week": {
+    "Sat": [
+      {
+        "course": "CT",
+        "start": "08:00",
+        "end": "08:50"
+      },
+      {
+        "course": "WRE 311",
+        "start": "09:00",
+        "end": "09:50"
+      },
+      {
+        "course": "CE 333",
+        "start": "11:00",
+        "end": "11:50",
+        "who": "Rowshan Madam"
+      },
+      {
+        "course": "CE 333",
+        "start": "12:00",
+        "end": "12:50",
+        "who": "Mokhles Sir"
+      },
+      {
+        "course": "CE 316",
+        "start": "14:00",
+        "end": "17:00",
+        "who": "Shohel Rana Sir & Rahi Sir",
+        "group": "B1"
+      }
+    ],
+    "Sun": [
+      {
+        "course": "WRE 311",
+        "start": "08:00",
+        "end": "08:50"
+      },
+      {
+        "course": "CE 317",
+        "start": "09:00",
+        "end": "09:50",
+        "who": "Faisal Sir"
+      },
+      {
+        "course": "CE 319",
+        "start": "10:00",
+        "end": "10:50",
+        "who": "Amanat Sir"
+      },
+      {
+        "course": "WRE 312",
+        "start": "14:00",
+        "end": "17:00",
+        "who": "B1 / B2"
+      }
+    ],
+    "Mon": [
+      {
+        "course": "CE 351",
+        "start": "08:00",
+        "end": "08:50",
+        "who": "Amin Al Noor Sir"
+      },
+      {
+        "course": "WRE 311",
+        "start": "09:00",
+        "end": "09:50"
+      },
+      {
+        "course": "CE 317",
+        "start": "10:00",
+        "end": "10:50",
+        "who": "Faisal Sir"
+      },
+      {
+        "course": "CE 316",
+        "start": "11:00",
+        "end": "12:50",
+        "who": "Faisal Sir & Nishatee Madam",
+        "group": "B2"
+      }
+    ],
+    "Tue": [
+      {
+        "course": "CE 319",
+        "start": "08:00",
+        "end": "08:50",
+        "who": "Amanat Sir"
+      },
+      {
+        "course": "WRE 311",
+        "start": "10:00",
+        "end": "10:50"
+      },
+      {
+        "course": "CE 333",
+        "start": "11:00",
+        "end": "11:50",
+        "who": "Jalil Sir"
+      },
+      {
+        "course": "CE 351",
+        "start": "12:00",
+        "end": "12:50",
+        "who": "Hadiuzzaman Sir"
+      },
+      {
+        "course": "CE 320",
+        "start": "14:00",
+        "end": "17:00",
+        "who": "Sumaiya Madam & Rakibul Sir",
+        "group": "B2"
+      }
+    ],
+    "Wed": [
+      {
+        "course": "CE 319",
+        "start": "09:00",
+        "end": "09:50",
+        "who": "Amanat Sir"
+      },
+      {
+        "course": "CE 333",
+        "start": "10:00",
+        "end": "10:50",
+        "who": "Snigdha Madam"
+      },
+      {
+        "course": "CE 317",
+        "start": "11:00",
+        "end": "11:50",
+        "who": "Faisal Sir"
+      },
+      {
+        "course": "CE 351",
+        "start": "12:00",
+        "end": "12:50",
+        "who": "Annesha Madam"
+      },
+      {
+        "course": "CE 320",
+        "start": "14:00",
+        "end": "17:00",
+        "who": "Rakibul Sir & Rabeya Madam",
+        "group": "B1"
+      }
+    ]
+  }
+}

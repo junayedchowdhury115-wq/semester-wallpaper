@@ -11,7 +11,7 @@
    YOUR SCHEDULE — edit only this part.
    group: leave out for the whole section, or "B1" / "B2" for one sub-section.
    ===================================================================== */
-const CONFIG = {
+var CONFIG = {
   name: "Junayed",
   title: "L3-T2 · CE Section B · Room 202",
   defaultGroup: "B1",              // click the B1/B2 switch on the wallpaper to change
@@ -450,9 +450,14 @@ function renderAsk(){
     <button class="btn main" data-q="">Open Claude</button>
     <button class="btn" data-q="I'm a BUET civil engineering student (L3-T2). Give me a quick 10-minute revision of the key ideas for ${esc(n)}.">Revise ${esc(c || "next class")}</button>
     <button class="btn" data-q="Quiz me with 5 MCQs on ${esc(n)}, one at a time.">Quiz me</button>
-    <button class="btn" data-q="Help me plan my study time for today around my classes.">Plan my day</button>`;
+    <button class="btn" data-q="Help me plan my study time for today around my classes.">Plan my day</button>
+    <button class="btn" data-edit="1">✎ Edit schedule</button>`;
 }
-$("ask").addEventListener("click", e => { const b = e.target.closest(".btn"); if (b) openClaude(b.dataset.q); });
+$("ask").addEventListener("click", e => {
+  const b = e.target.closest(".btn"); if (!b) return;
+  if (b.dataset.edit) { window.open(new URL("editor.html", location.href).href, "_blank"); return; }
+  openClaude(b.dataset.q);
+});
 
 function renderTodos(){
   const a = store.get("semwall.todos", []);
@@ -482,8 +487,24 @@ function tick(){
   if (t.getMinutes() !== lastMinute){ lastMinute = t.getMinutes(); renderAll(t); }
   else if (t.getSeconds() % 15 === 0) renderNow(t);
 }
-tick(); renderTodos();
-setInterval(tick, 1000);
+async function loadSchedule(){
+  try {
+    if (/[?&]preview=1/.test(location.search)) {
+      const p = localStorage.getItem("semwall.preview");
+      if (p) { Object.assign(CONFIG, JSON.parse(p)); return; }
+    }
+  } catch(e){}
+  try {
+    const r = await fetch("schedule.json?t=" + Date.now(), { cache: "no-store" });
+    if (r.ok) Object.assign(CONFIG, await r.json());
+  } catch(e){ /* keep the built-in copy */ }
+}
+loadSchedule().then(() => {
+  GROUP = store.get("semwall.group", CONFIG.defaultGroup);
+  if (CONFIG.backgroundImage){ const b = $("bgimg"); b.style.backgroundImage = `url("${CONFIG.backgroundImage}")`; b.classList.add("on"); }
+  tick(); renderTodos();
+  setInterval(tick, 1000);
+});
 setInterval(() => location.reload(), CONFIG.refreshMinutes * 60000);
 </script>
 </body>
