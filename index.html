@@ -542,11 +542,25 @@ loadSchedule().then(() => {
   tick(); renderTodos();
   setInterval(tick, 1000);
 });
-// reload with a fresh address so GitHub's cache can't serve an old copy
+// every 2 minutes: fetch only the small schedule file; redraw if it changed
+let lastSchedule = "";
+async function checkSchedule(){
+  if (/[?&]preview=1/.test(location.search)) return;
+  try {
+    const r = await fetch("schedule.json?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) return;
+    const txt = await r.text();
+    if (lastSchedule && txt !== lastSchedule){ Object.assign(CONFIG, JSON.parse(txt)); lastMinute = -1; tick(); }
+    lastSchedule = txt;
+  } catch(e){}
+}
+setTimeout(checkSchedule, 5000);
+setInterval(checkSchedule, 2 * 60000);
+// once every 6 hours, reload the whole page to pick up design changes
 setInterval(() => {
   const u = new URL(location.href); u.searchParams.set("v", Date.now());
   location.replace(u.href);
-}, CONFIG.refreshMinutes * 60000);
+}, 6 * 3600000);
 </script>
 </body>
 </html>
