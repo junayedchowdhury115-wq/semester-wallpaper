@@ -68,6 +68,8 @@ var CONFIG = {
       { course: "CE 320",  start: "14:00", end: "17:00", who: "Rakibul Sir & Rabeya Madam", group: "B1" }
     ]
   },
+  personal: {},                    // weekly routine, e.g. Sat: [{ type:"gym", title:"Gym", start:"18:00", end:"19:00" }]
+  events: [],                      // one-time, e.g. { date:"2027-01-07", type:"meeting", title:"Club meeting", start:"16:00", end:"17:00" }
   refreshMinutes: 20               // re-check GitHub for changes this often
 };
 </script>
@@ -151,6 +153,7 @@ var CONFIG = {
   .today li .code{display:flex;align-items:center;gap:10px;font-weight:600;font-family:"Chakra Petch",sans-serif}
   .today li .code i{width:8px;height:8px;transform:rotate(45deg);background:var(--c);box-shadow:0 0 8px var(--c)}
   .today li .w{grid-column:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:var(--mute);margin-top:-6px;padding-left:18px}
+  .today li.personal .code i{transform:none;border-radius:50%}
   .today li.done{opacity:.32}
   .today li.live{background:linear-gradient(90deg,rgba(255,138,61,.18),rgba(255,138,61,.02));box-shadow:inset 2px 0 0 var(--fire)}
   .empty{color:var(--mute);font-size:16px;margin-top:18px;line-height:1.5}
@@ -364,52 +367,86 @@ $("pills").addEventListener("click", e => {
   GROUP = b.dataset.g; store.set("semwall.group", GROUP); renderAll(new Date());
 });
 
+/* personal routine + one-time events */
+const KINDS = {
+  tuition: { icon: "📚", label: "Tuition",  color: "#a78bfa" },
+  gym:     { icon: "💪", label: "Gym",      color: "#34d399" },
+  meeting: { icon: "👥", label: "Meeting",  color: "#f472b6" },
+  task:    { icon: "✅", label: "Task",     color: "#facc15" },
+  other:   { icon: "⭐", label: "Personal", color: "#94a3b8" }
+};
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const addMin = (s, m) => { const x = mins(s) + m; return `${pad(Math.floor(x/60) % 24)}:${pad(x % 60)}`; };
+function itemsOn(d){
+  const cls = classesOn(d).map(c => ({ ...c, kind: "class", label: c.course, sub: subline(c), color: color(c.course) }));
+  const mk = p => {
+    const k = KINDS[p.type] || KINDS.other;
+    return { ...p, kind: p.type || "other", label: `${k.icon} ${p.title || k.label}`, sub: p.note || k.label,
+             color: k.color, end: p.end || addMin(p.start, 30) };
+  };
+  const per = ((CONFIG.personal || {})[DAYS[d.getDay()]] || []).filter(p => p.start).map(mk);
+  const ev  = (CONFIG.events || []).filter(e => e.date === ymd(d) && e.start).map(mk);
+  return [...cls, ...per, ...ev].sort((a,b) => mins(a.start) - mins(b.start));
+}
+function nextItem(t){
+  for (let i = 0; i < 60; i++){
+    const d = new Date(dayStart(t)); d.setDate(d.getDate() + i);
+    const nowM = i === 0 ? t.getHours()*60 + t.getMinutes() : -1;
+    const hit = itemsOn(d).find(c => mins(c.start) > nowM);
+    if (hit) return { it: hit, day: d, offset: i };
+  }
+  return null;
+}
+const whenLabel = (day, offset) => offset === 0 ? "Today" : offset === 1 ? "Tomorrow" :
+  offset < 7 ? DAY_FULL[day.getDay()] : `${DAYS[day.getDay()]}, ${day.getDate()} ${MONTHS[day.getMonth()].slice(0,3)}`;
+
 let currentCourse = null;
 function renderNow(t){
   const nowM = t.getHours()*60 + t.getMinutes() + t.getSeconds()/60;
-  const live = classesOn(t).find(c => nowM >= mins(c.start) && nowM < mins(c.end));
+  const items = itemsOn(t);
+  const live = items.find(c => nowM >= mins(c.start) && nowM < mins(c.end));
+  const liveClass = classesOn(t).find(c => nowM >= mins(c.start) && nowM < mins(c.end));
+  const nc = nextClass(t);
+  currentCourse = liveClass ? liveClass.course : nc ? nc.cls.course : null;
   const el = $("now");
   if (live){
-    currentCourse = live.course;
-    const total = mins(live.end) - mins(live.start), gone = nowM - mins(live.start);
+    const total = Math.max(1, mins(live.end) - mins(live.start)), gone = nowM - mins(live.start);
     const endAt = new Date(dayStart(t).getTime() + mins(live.end)*60000);
-    el.style.setProperty("--c", color(live.course));
-    el.innerHTML = `<div class="state"><span class="dot"></span><span class="label">In class now</span></div>
-      <h2>${esc(live.course)}</h2><div class="cname">${esc(subline(live))}</div>
+    const st = live.kind === "class" ? "In class now" : `${(KINDS[live.kind] || KINDS.other).label} · now`;
+    el.style.setProperty("--c", live.color);
+    el.innerHTML = `<div class="state"><span class="dot"></span><span class="label">${st}</span></div>
+      <h2 style="${live.label.length > 14 ? 'font-size:32px' : ''}">${esc(live.label)}</h2><div class="cname">${esc(live.sub || "")}</div>
       <div class="meta"><span>${fmt12(live.start)} – ${fmt12(live.end)}</span><span>ends in <b>${human(endAt - t)}</b></span></div>
       <div class="bar"><i style="width:${(gone/total*100).toFixed(1)}%"></i></div>`;
     return;
   }
-  const nx = nextClass(t);
-  if (!nx){ currentCourse = null; el.innerHTML = `<span class="label">No classes found</span>`; return; }
-  currentCourse = nx.cls.course;
-  const at = new Date(nx.day.getTime() + mins(nx.cls.start)*60000);
-  const when = nx.offset === 0 ? "Today" : nx.offset === 1 ? "Tomorrow" :
-    nx.offset < 7 ? DAY_FULL[nx.day.getDay()] : `${DAYS[nx.day.getDay()]}, ${nx.day.getDate()} ${MONTHS[nx.day.getMonth()].slice(0,3)}`;
-  el.style.setProperty("--c", color(nx.cls.course));
-  el.innerHTML = `<div class="state"><span class="label">Next class</span></div>
-    <h2>${esc(nx.cls.course)}</h2><div class="cname">${esc(subline(nx.cls))}</div>
-    <div class="meta"><span>${when} · <b>${fmt12(nx.cls.start)}</b></span></div>
+  const nx = nextItem(t);
+  if (!nx){ el.innerHTML = `<span class="label">Nothing coming up</span>`; return; }
+  const at = new Date(nx.day.getTime() + mins(nx.it.start)*60000);
+  el.style.setProperty("--c", nx.it.color);
+  el.innerHTML = `<div class="state"><span class="label">${nx.it.kind === "class" ? "Next class" : "Up next"}</span></div>
+    <h2 style="${nx.it.label.length > 14 ? 'font-size:32px' : ''}">${esc(nx.it.label)}</h2><div class="cname">${esc(nx.it.sub || "")}</div>
+    <div class="meta"><span>${whenLabel(nx.day, nx.offset)} · <b>${fmt12(nx.it.start)}</b></span></div>
     <div style="margin-top:18px" class="big">in ${human(at - t)}</div>`;
 }
 
 function renderToday(t){
   const nowM = t.getHours()*60 + t.getMinutes();
-  let d = t, list = classesOn(t), label = "Today";
+  let d = t, list = itemsOn(t), label = "Today";
   if (!list.length || nowM >= mins(list[list.length-1].end)){
-    const nx = nextClass(t);
-    if (nx){ d = nx.day; list = classesOn(d); label = nx.offset === 1 ? "Tomorrow" : `Next class day · ${DAY_FULL[d.getDay()]}`; }
+    const nx = nextItem(t);
+    if (nx){ d = nx.day; list = itemsOn(d); label = nx.offset === 1 ? "Tomorrow" : `Next up · ${DAY_FULL[d.getDay()]}`; }
   }
   $("todayLabel").textContent = label;
   if (!list.length){ $("todayList").innerHTML = `<div class="empty">Nothing scheduled.</div>`; return; }
   const same = dayStart(d).getTime() === dayStart(t).getTime();
+  const compact = list.length > 6;
   $("todayList").innerHTML = list.map(c => {
     const s = mins(c.start), e = mins(c.end);
     const cls = same ? (nowM >= e ? "done" : nowM >= s ? "live" : "") : "";
-    const sl = subline(c);
-    return `<li class="${cls}" style="--c:${color(c.course)}">
-      <span class="t">${fmt12(c.start)}</span><span class="code"><i></i>${esc(c.course)}</span>
-      ${sl ? `<span class="w">${esc(sl)}</span>` : ""}</li>`;
+    return `<li class="${cls} ${c.kind !== "class" ? "personal" : ""}" style="--c:${c.color}">
+      <span class="t">${fmt12(c.start)}</span><span class="code"><i></i>${esc(c.label)}</span>
+      ${c.sub && !compact ? `<span class="w">${esc(c.sub)}</span>` : ""}</li>`;
   }).join("");
 }
 

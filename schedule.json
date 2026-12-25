@@ -1,6 +1,6 @@
 {
   "name": "Junayed",
-  "title": "L3-T2 · CE Section B · Room 202",
+  "title": "L3-T2 \u00b7 CE Section B \u00b7 Room 202",
   "defaultGroup": "B1",
   "semesterStart": "2027-01-02",
   "classDays": [
@@ -203,5 +203,7 @@
         "group": "B1"
       }
     ]
-  }
+  },
+  "personal": {},
+  "events": []
 }

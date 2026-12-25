@@ -27,6 +27,9 @@
   .r-course{grid-template-columns:130px 1fr 70px 40px}
   .r-class{grid-template-columns:130px 135px 135px 1fr 125px 40px}
   .r-cd{grid-template-columns:1fr 170px 40px}
+  .r-per{grid-template-columns:150px 1fr 135px 135px 40px}
+  .r-ev{grid-template-columns:165px 150px 1fr 125px 125px 40px}
+  .row.past{opacity:.45}
   .row .lbl{display:none}
   .row:first-of-type .lbl{display:block}
   .del{height:38px;border-radius:8px;background:none;border:1px solid var(--line);color:var(--mute);cursor:pointer;font-size:16px}
@@ -50,7 +53,7 @@
   .box ol{padding-left:20px;display:grid;gap:8px;margin:10px 0 18px}
   .box b{color:var(--fire)}
   .muted{color:var(--mute);font-size:13.5px}
-  @media (max-width:760px){.g2,.r-class,.r-course,.r-cd{grid-template-columns:1fr 1fr}.row .lbl{display:block}}
+  @media (max-width:760px){.g2,.r-class,.r-course,.r-cd,.r-per,.r-ev{grid-template-columns:1fr 1fr}.row .lbl{display:block}}
 </style>
 </head>
 <body>
@@ -81,6 +84,21 @@
     <div class="tabs" id="tabs"></div>
     <div id="classes"></div>
     <button class="add" id="addClass">+ Add class</button>
+  </section>
+
+  <section>
+    <h2>My weekly routine</h2>
+    <p class="hint">Things that repeat every week: tuition, gym, practice… Pick a day, then add them. Thursday and Friday work too.</p>
+    <div class="tabs" id="ptabs"></div>
+    <div id="personal"></div>
+    <button class="add" id="addPersonal">+ Add to this day</button>
+  </section>
+
+  <section>
+    <h2>One-time tasks & meetings</h2>
+    <p class="hint">For a single date: a meeting, a deadline, an exam. They disappear from the wallpaper once the day has passed.</p>
+    <div id="events"></div>
+    <button class="add" id="addEvent">+ Add task or meeting</button>
   </section>
 
   <section>
@@ -119,18 +137,21 @@ const EDIT_URL = `https://github.com/${REPO}/edit/main/schedule.json`;
 const DAYS = ["Sat","Sun","Mon","Tue","Wed","Thu","Fri"];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let D = null, ORIGINAL = "", day = "Sat";
+let D = null, ORIGINAL = "", day = "Sat", pday = "Sat";
+const TYPES = [["tuition","📚 Tuition"],["gym","💪 Gym"],["meeting","👥 Meeting"],["task","✅ Task"],["other","⭐ Other"]];
+const typeSel = v => `<select data-f="type">${TYPES.map(([k,l]) => `<option value="${k}" ${k === (v || "other") ? "selected" : ""}>${l}</option>`).join("")}</select>`;
+const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
 
 async function load(){
   try {
     const r = await fetch("schedule.json?t=" + Date.now(), { cache: "no-store" });
     D = await r.json();
   } catch(e){ $("status").textContent = "Couldn't load schedule.json. Open this page from the GitHub Pages link."; return; }
-  D.week = D.week || {}; D.courses = D.courses || {}; D.countdowns = D.countdowns || [];
+  D.week = D.week || {}; D.courses = D.courses || {}; D.countdowns = D.countdowns || []; D.personal = D.personal || {}; D.events = D.events || [];
   for (const d of Object.keys(D.week)) D.week[d].sort((a,b) => a.start.localeCompare(b.start));
   ORIGINAL = JSON.stringify(collect());
   try { const draft = localStorage.getItem("semwall.draft"); if (draft) { D = JSON.parse(draft); } } catch(e){}
-  D.week = D.week || {}; D.courses = D.courses || {}; D.countdowns = D.countdowns || [];
+  D.week = D.week || {}; D.courses = D.courses || {}; D.countdowns = D.countdowns || []; D.personal = D.personal || {}; D.events = D.events || [];
   D.classDays = D.classDays || ["Sat","Sun","Mon","Tue","Wed"];
   day = D.classDays[0];
   render(); status();
@@ -170,6 +191,33 @@ function render(){
       <div><label class="lbl">For</label><select data-f="group">${["all","B1","B2"].map(g => `<option value="${g}" ${(c.group || "all") === g ? "selected" : ""}>${g === "all" ? "Everyone" : g}</option>`).join("")}</select></div>
       <button class="del" title="Remove">✕</button>
     </div>`).join("") : `<p class="muted" style="margin-bottom:8px">No classes on ${day}.</p>`;
+  // personal weekly
+  $("ptabs").innerHTML = DAYS.map(d => {
+    const n = (D.personal[d] || []).length;
+    return `<button class="tab ptab ${d === pday ? "on" : ""}" data-pd="${d}">${d}${n ? `<small>${n}</small>` : ""}</button>`;
+  }).join("");
+  const plist = (D.personal[pday] || []).slice().sort((a,b) => (a.start||"").localeCompare(b.start||""));
+  D.personal[pday] = plist;
+  $("personal").innerHTML = plist.length ? plist.map(c => `
+    <div class="row r-per">
+      <div><label class="lbl">Type</label>${typeSel(c.type)}</div>
+      <div><label class="lbl">What</label><input data-f="title" value="${esc(c.title)}" placeholder="e.g. Tuition – Class 9 Physics"></div>
+      <div><label class="lbl">Starts</label><input data-f="start" type="time" value="${esc(c.start)}"></div>
+      <div><label class="lbl">Ends</label><input data-f="end" type="time" value="${esc(c.end)}"></div>
+      <button class="del" title="Remove">✕</button>
+    </div>`).join("") : `<p class="muted" style="margin-bottom:8px">Nothing on ${pday} yet.</p>`;
+  // one-time events
+  D.events.sort((a,b) => (a.date + a.start).localeCompare(b.date + b.start));
+  const today = todayStr();
+  $("events").innerHTML = D.events.length ? D.events.map(c => `
+    <div class="row r-ev ${c.date < today ? "past" : ""}">
+      <div><label class="lbl">Date</label><input data-f="date" type="date" value="${esc(c.date)}"></div>
+      <div><label class="lbl">Type</label>${typeSel(c.type)}</div>
+      <div><label class="lbl">What</label><input data-f="title" value="${esc(c.title)}" placeholder="e.g. ITE chapter meeting"></div>
+      <div><label class="lbl">Starts</label><input data-f="start" type="time" value="${esc(c.start)}"></div>
+      <div><label class="lbl">Ends</label><input data-f="end" type="time" value="${esc(c.end)}"></div>
+      <button class="del" title="Remove">✕</button>
+    </div>`).join("") : `<p class="muted" style="margin-bottom:8px">No tasks or meetings yet.</p>`;
   // countdowns
   $("cds").innerHTML = D.countdowns.map(c => `
     <div class="row r-cd">
@@ -195,6 +243,14 @@ function readForm(){
     if (g("group") !== "all") o.group = g("group");
     return o;
   }).filter(o => o.course && o.start && o.end);
+  D.personal[pday] = [...$("personal").querySelectorAll(".row")].map(r => {
+    const g = f => r.querySelector(`[data-f=${f}]`).value.trim();
+    return { type: g("type"), title: g("title"), start: g("start"), end: g("end") };
+  }).filter(o => o.start);
+  D.events = [...$("events").querySelectorAll(".row")].map(r => {
+    const g = f => r.querySelector(`[data-f=${f}]`).value.trim();
+    return { date: g("date"), type: g("type"), title: g("title"), start: g("start"), end: g("end") };
+  }).filter(o => o.date && o.start);
   D.countdowns = [...$("cds").querySelectorAll(".row")].map(r => ({
     label: r.querySelector('[data-f=label]').value.trim(), date: r.querySelector('[data-f=date]').value
   })).filter(c => c.label && c.date);
@@ -203,6 +259,7 @@ function collect(){
   const out = JSON.parse(JSON.stringify(D));
   for (const d of Object.keys(out.week)) if (!out.week[d].length) delete out.week[d];
   out.classDays = DAYS.filter(d => out.week[d] && out.week[d].length);
+  for (const d of Object.keys(out.personal || {})) if (!out.personal[d].length) delete out.personal[d];
   return out;
 }
 function saveDraft(){ readForm(); try { localStorage.setItem("semwall.draft", JSON.stringify(collect())); } catch(e){} status(); }
@@ -211,6 +268,8 @@ document.addEventListener("input", saveDraft);
 document.addEventListener("change", saveDraft);
 document.addEventListener("click", e => {
   const t = e.target;
+  const pt = t.closest(".ptab");
+  if (pt){ readForm(); pday = pt.dataset.pd; render(); return; }
   if (t.closest(".tab")){ readForm(); day = t.closest(".tab").dataset.d; render(); return; }
   if (t.classList.contains("del")){ t.closest(".row").remove(); saveDraft(); render(); return; }
 });
@@ -222,6 +281,8 @@ $("addClass").onclick = () => {
   (D.week[day] = D.week[day] || []).push({ course: first, start: "08:00", end: "08:50" });
   render(); saveDraft();
 };
+$("addPersonal").onclick = () => { readForm(); (D.personal[pday] = D.personal[pday] || []).push({ type: "tuition", title: "", start: "17:00", end: "18:00" }); render(); saveDraft(); };
+$("addEvent").onclick = () => { readForm(); D.events.push({ date: todayStr(), type: "meeting", title: "", start: "16:00", end: "17:00" }); render(); saveDraft(); };
 $("addCd").onclick = () => { readForm(); D.countdowns.push({ label: "New countdown", date: new Date().toISOString().slice(0,10) }); render(); saveDraft(); };
 
 $("preview").onclick = () => {
