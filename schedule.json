@@ -1,6 +1,6 @@
 {
   "name": "Junayed",
-  "title": "L3-T2 · CE Section B · Room 202",
+  "title": "L3-T2 \u00b7 CE Section B \u00b7 Room 202",
   "defaultGroup": "B2",
   "semesterStart": "2027-01-02",
   "classDays": [
@@ -56,7 +56,8 @@
       {
         "course": "WRE 311",
         "start": "09:00",
-        "end": "09:50"
+        "end": "09:50",
+        "who": "Sara Madam"
       },
       {
         "course": "CE 333",
@@ -82,7 +83,8 @@
       {
         "course": "WRE 311",
         "start": "08:00",
-        "end": "08:50"
+        "end": "08:50",
+        "who": "Saima Madam"
       },
       {
         "course": "CE 317",
@@ -100,7 +102,15 @@
         "course": "WRE 312",
         "start": "14:00",
         "end": "17:00",
-        "who": "B1 / B2"
+        "who": "Sara Madam & Rizq Amin Sir",
+        "group": "B1"
+      },
+      {
+        "course": "WRE 312",
+        "start": "14:00",
+        "end": "17:00",
+        "who": "Mahin Sir & Shadman Sir",
+        "group": "B2"
       }
     ],
     "Mon": [
@@ -113,7 +123,8 @@
       {
         "course": "WRE 311",
         "start": "09:00",
-        "end": "09:50"
+        "end": "09:50",
+        "who": "Saima Madam"
       },
       {
         "course": "CE 317",
@@ -139,7 +150,8 @@
       {
         "course": "WRE 311",
         "start": "10:00",
-        "end": "10:50"
+        "end": "10:50",
+        "who": "Sara Madam"
       },
       {
         "course": "CE 333",
